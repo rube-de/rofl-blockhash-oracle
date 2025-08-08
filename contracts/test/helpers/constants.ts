@@ -1,0 +1,87 @@
+/**
+ * @title Test Constants
+ * @notice Common constants used across all interface tests
+ */
+
+export const TEST_CONSTANTS = {
+  // Chain IDs
+  ETHEREUM_MAINNET: 1,
+  ETHEREUM_SEPOLIA: 11155111,
+  BASE_SEPOLIA: 84532,
+  SAPPHIRE_TESTNET: 23295,
+  SAPPHIRE_LOCALNET: 0x5afd,
+  
+  // Test addresses
+  ZERO_ADDRESS: "0x0000000000000000000000000000000000000000",
+  REPORTER_ADDRESS: "0x1000000000000000000000000000000000000001",
+  VERIFIER_ADDRESS: "0x2000000000000000000000000000000000000002",
+  ADMIN_ADDRESS: "0x3000000000000000000000000000000000000003",
+  
+  // Test hashes
+  ZERO_HASH: "0x0000000000000000000000000000000000000000000000000000000000000000",
+  TEST_BLOCK_HASH: "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+  TEST_REPORT_ID: "0xfedcba0987654321fedcba0987654321fedcba0987654321fedcba0987654321",
+  TEST_BATCH_ID: "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+  
+  // Block numbers
+  TEST_BLOCK_NUMBER: 12345678,
+  BATCH_START_BLOCK: 12345670,
+  BATCH_SIZE: 10,
+  
+  // Permissions
+  PERMISSION_REPORT: 1 << 0,
+  PERMISSION_VERIFY: 1 << 1,
+  PERMISSION_ADMIN: 1 << 2,
+  
+  // Verification methods
+  VERIFICATION_TEE: 0,
+  VERIFICATION_ZK_PROOF: 1,
+  VERIFICATION_MULTI_SIG: 2,
+  
+  // Gas limits
+  REPORT_GAS_LIMIT: 85000,
+  BATCH_REPORT_GAS_PER_ITEM: 45000,
+  EMITTER_REQUEST_GAS_LIMIT: 1200,
+  
+  // Timeouts and delays
+  VERIFICATION_TIMEOUT: 3600, // 1 hour
+  AUTHORIZATION_DURATION: 86400, // 1 day
+  
+  // Error messages
+  ERROR_MESSAGES: {
+    UNAUTHORIZED: "UnauthorizedReporter",
+    INVALID_BLOCK: "InvalidBlockNumber",
+    INVALID_CHAIN: "InvalidChainId", 
+    DUPLICATE_REPORT: "DuplicateReport",
+    REPORT_NOT_FOUND: "ReportNotFound",
+    BATCH_SIZE_EXCEEDED: "BatchSizeExceeded",
+    SYSTEM_EMERGENCY: "SystemInEmergencyMode",
+    PROOF_VERIFICATION_FAILED: "ProofVerificationFailed"
+  }
+};
+
+export const MOCK_PROOF_DATA = "0x1234567890abcdef";
+export const MOCK_VERIFICATION_DATA = "0xfedcba0987654321";
+export const MOCK_RESPONSE_DATA = "0xabcdef1234567890";
+
+export const TEST_REPORTS = {
+  VALID_REPORT: {
+    chainId: TEST_CONSTANTS.ETHEREUM_SEPOLIA,
+    blockNumber: TEST_CONSTANTS.TEST_BLOCK_NUMBER,
+    blockHash: TEST_CONSTANTS.TEST_BLOCK_HASH,
+    timestamp: Math.floor(Date.now() / 1000),
+    reporter: TEST_CONSTANTS.REPORTER_ADDRESS,
+    verified: false
+  },
+  
+  BATCH_REPORT: {
+    chainId: TEST_CONSTANTS.ETHEREUM_SEPOLIA,
+    startBlock: TEST_CONSTANTS.BATCH_START_BLOCK,
+    blockHashes: Array.from(
+      { length: TEST_CONSTANTS.BATCH_SIZE }, 
+      (_, i) => `0x${i.toString(16).padStart(64, '0')}`
+    ),
+    reporter: TEST_CONSTANTS.REPORTER_ADDRESS,
+    batchNonce: TEST_CONSTANTS.TEST_BATCH_ID
+  }
+};
