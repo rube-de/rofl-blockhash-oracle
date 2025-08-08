@@ -1,0 +1,65 @@
+# ROFL Relayer Service Configuration
+# Copy this file to config.yaml and update with your settings
+
+environment: development
+
+# Ethereum chain configuration
+ethereum:
+  rpc_urls:
+    - https://eth-sepolia.g.alchemy.com/v2/YOUR_API_KEY
+    - https://sepolia.infura.io/v3/YOUR_API_KEY
+  chain_id: 11155111  # Sepolia
+  confirmations: 12
+  max_retries: 3
+  retry_delay: 1.0
+  timeout: 30.0
+
+# Sapphire chain configuration  
+sapphire:
+  rpc_urls:
+    - https://testnet.sapphire.oasis.io
+    - wss://testnet.sapphire.oasis.io/ws
+  chain_id: 23295  # Sapphire Testnet
+  confirmations: 1
+  max_retries: 3
+  retry_delay: 1.0
+  timeout: 30.0
+
+# Contract addresses
+contracts:
+  ping_sender: "0x0000000000000000000000000000000000000000"  # Update with deployed address
+  ping_receiver: "0x0000000000000000000000000000000000000000"  # Update with deployed address
+  rofl_adapter: "0x0000000000000000000000000000000000000000"  # Update with deployed address
+  hashi_prover: "0x0000000000000000000000000000000000000000"  # Update with deployed address
+
+# Relayer configuration
+relayer:
+  # Use either private_key or mnemonic (not both)
+  # private_key: "0x..."  # Without 0x prefix for security
+  mnemonic: "test test test test test test test test test test test junk"  # For local testing only
+  account_index: 0
+  
+  # Queue settings
+  pending_queue_size: 1000
+  header_check_interval: 60  # seconds
+  
+  # Performance settings
+  max_concurrent_proofs: 5
+  proof_timeout: 30  # seconds
+  
+  # Gas settings
+  gas_limit: 350000
+  gas_price_multiplier: 1.2
+  
+  # Cache settings
+  cache_size: 1000
+  cache_ttl: 3600  # seconds
+
+# Monitoring configuration
+monitoring:
+  metrics_enabled: true
+  metrics_port: 9090
+  health_check_enabled: true
+  health_check_port: 8080
+  log_level: INFO
+  json_logs: true
