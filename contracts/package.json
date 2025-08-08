@@ -2,6 +2,13 @@
   "name": "hardhat-project",
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^6.1.0",
-    "hardhat": "^2.26.2"
+    "@types/chai": "^5.2.2",
+    "@types/mocha": "^10.0.10",
+    "dotenv": "^17.2.1",
+    "hardhat": "^2.26.2",
+    "solidity-coverage": "^0.8.16"
+  },
+  "dependencies": {
+    "@oasisprotocol/sapphire-contracts": "^0.2.14"
   }
 }

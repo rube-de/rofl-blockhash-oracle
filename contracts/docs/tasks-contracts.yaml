@@ -24,31 +24,33 @@ tasks:
     description: "Initialize Hardhat project with TypeScript, configure networks, install dependencies"
     type: "infrastructure"
     priority: "critical"
-    status: "pending"
+    status: "completed"
     assignee: "smart-contract-dev"
     created: "2025-08-06"
     due_date: "2025-08-07"
+    completed_date: "2025-08-08"
     dependencies: []
+    notes: "Migrated from npm to Bun package manager for improved performance"
     subtasks:
       - id: "TASK-001-1"
         description: "Initialize Hardhat with TypeScript"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
       - id: "TASK-001-2"
         description: "Configure Ethereum Sepolia and Sapphire Testnet"
-        status: "pending"
+        status: "completed"
         estimated_hours: 2
       - id: "TASK-001-3"
         description: "Install Hashi contracts package"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
       - id: "TASK-001-4"
         description: "Install Oasis Sapphire contracts"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
       - id: "TASK-001-5"
         description: "Setup testing framework and coverage"
-        status: "pending"
+        status: "completed"
         estimated_hours: 2
     acceptance_criteria:
       - "Hardhat compiles successfully"
