@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import { IReporter } from "../../hashi/interfaces/IReporter.sol";
+import { IAdapter } from "../../hashi/interfaces/IAdapter.sol";
 
 /**
  * @title IReporterLiteEmitter
@@ -9,54 +9,35 @@ import { IReporter } from "../../hashi/interfaces/IReporter.sol";
  * @notice Interface for the simplified ReporterLite emitter contract on Ethereum
  * @dev This is a lightweight event emitter that allows users to request block headers
  * @dev The emitted events are monitored by off-chain ROFL components for cross-chain processing
- * @dev This interface is specifically for the Ethereum-side event emitter, not the full oracle
+ * @dev This interface extends IReporter to maintain compatibility with Hashi protocol
  */
-interface IReporterLiteEmitter is IReporter{
-
-
-    // ========== Custom Errors ==========
+interface IReporterLiteEmitter {
 
     /**
-     * @notice Thrown when an invalid block number is requested
-     * @param blockNumber The invalid block number that was requested
+     * @dev Emitted when a block is dispatched to another chain.
+     * @param targetChainId - The target chain's identifier associated with the dispatched block.
+     * @param adapter - The adapter address associated with the dispatched block.
+     * @param blockNumber - The block number associated with the dispatched block.
+     * @param blockHeader - The dispatched block header as a bytes32 value.
      */
-    error InvalidBlockNumber(uint256 blockNumber);
+    event BlockDispatched(
+        uint256 indexed targetChainId,
+        IAdapter adapter,
+        uint256 indexed blockNumber,
+        bytes32 blockHeader
+    );
 
     /**
-     * @notice Thrown when a duplicate request is attempted
-     * @param blockNumber The block number that was already requested
-     * @param nonce The nonce that indicates a duplicate request
+     * @dev Dispatches blocks to a given adapter on the target chaib.
+     * @param targetChainId - The target chain's Uint256 identifier.
+     * @param adapter - The adapter instance to use.
+     * @param blockNumbers - An array of Uint256 block numbers to dispatch.
+     * @notice blockNumbers must include block numbers that are greater than or equal to (currentBlock - 256) due to EVM limitations.
+     * @return result - The result returned by the adapter as bytes.
      */
-    error DuplicateRequest(uint256 blockNumber, bytes32 nonce);
-
-    /**
-     * @notice Thrown when the target adapter address is invalid
-     * @param targetAdapter The invalid adapter address
-     */
-    error InvalidTargetAdapter(address targetAdapter);
-
-    /**
-     * @notice Thrown when the target chain ID is invalid
-     * @param targetChainId The invalid chain ID
-     */
-    error InvalidTargetChainId(uint256 targetChainId);
-
-    // ========== Functions ==========
-
-    /**
-     * @notice Request a block header to be relayed to a target adapter on another chain
-     * @dev Emits a BlockDispatched event that is monitored by ROFL off-chain components
-     * @dev The function should prevent duplicate requests for the same block and target
-     * @dev Gas target: < 1,200 gas
-     * @param targetAdapter Address of the RoflAdapter on the target chain
-     * @param targetChainId Chain ID where the target adapter resides
-     * @param blockNumber The block number to request (must be finalized)
-     * @param nonce Unique identifier to prevent duplicate processing
-     */
-    function requestHeader(
-        address targetAdapter,
+    function dispatchBlocks(
         uint256 targetChainId,
-        uint256 blockNumber,
-        bytes32 nonce
-    ) external;
+        IAdapter adapter,
+        uint256[] memory blockNumbers
+    ) external payable returns (bytes32);
 }

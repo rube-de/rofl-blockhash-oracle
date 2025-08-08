@@ -1,7 +1,9 @@
 {
   "name": "hardhat-project",
   "devDependencies": {
+    "@eth-optimism/contracts-bedrock": "^0.17.3",
     "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "@openzeppelin/contracts-upgradeable": "^5.4.0",
     "@types/chai": "^5.2.2",
     "@types/mocha": "^10.0.10",
     "dotenv": "^17.2.1",
