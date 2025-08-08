@@ -4,7 +4,6 @@
 import asyncio
 import signal
 import sys
-from typing import Optional
 
 import structlog
 
@@ -18,10 +17,10 @@ logger = structlog.get_logger(__name__)
 class RelayerService:
     """Main relayer service class."""
 
-    def __init__(self, settings: Optional[Settings] = None):
+    def __init__(self, settings: Settings | None = None):
         """Initialize the relayer service."""
         self.settings = settings or Settings()
-        self.orchestrator: Optional[RelayerOrchestrator] = None
+        self.orchestrator: RelayerOrchestrator | None = None
         self.shutdown_event = asyncio.Event()
 
     async def start(self) -> None:

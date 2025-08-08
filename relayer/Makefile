@@ -3,7 +3,7 @@
 # Default target
 help:
 	@echo "Available commands:"
-	@echo "  make install    - Install dependencies with Poetry"
+	@echo "  make install    - Install dependencies with uv"
 	@echo "  make dev        - Install with dev dependencies"
 	@echo "  make test       - Run tests with coverage"
 	@echo "  make lint       - Run linting (ruff, mypy)"
@@ -13,25 +13,25 @@ help:
 
 # Install dependencies
 install:
-	poetry install --no-dev
+	uv sync --no-dev
 
 # Install with dev dependencies
 dev:
-	poetry install
+	uv sync
 
 # Run tests
 test:
-	poetry run pytest -v --cov=src --cov-report=term-missing
+	uv run pytest -v --cov=src --cov-report=term-missing
 
 # Run linting
 lint:
-	poetry run ruff check src tests
-	poetry run mypy src
+	uv run ruff check src tests
+	uv run mypy src
 
 # Format code
 format:
-	poetry run black src tests
-	poetry run ruff check --fix src tests
+	uv run black src tests
+	uv run ruff check --fix src tests
 
 # Clean cache and build files
 clean:
@@ -42,11 +42,11 @@ clean:
 
 # Run the service
 run:
-	poetry run python -m rofl_relayer
+	uv run python -m rofl_relayer
 
 # Run with config file
 run-config:
-	poetry run python -m rofl_relayer --config config.yaml
+	uv run python -m rofl_relayer --config config.yaml
 
 # Docker commands
 docker-build:
@@ -60,4 +60,4 @@ check: lint test
 	@echo "All checks passed!"
 
 watch:
-	poetry run watchdog src tests -c "make test"
+	uv run watchdog src tests -c "make test"

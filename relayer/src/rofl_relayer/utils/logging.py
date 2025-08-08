@@ -2,7 +2,7 @@
 
 import logging
 import sys
-from typing import Any, Dict, Optional
+from typing import Any
 
 import structlog
 
@@ -10,7 +10,7 @@ import structlog
 def setup_logging(
     level: str = "INFO",
     json_logs: bool = True,
-    correlation_id: Optional[str] = None,
+    correlation_id: str | None = None,
 ) -> None:
     """
     Set up structured logging with JSON output.
@@ -41,7 +41,9 @@ def setup_logging(
 
     # Add correlation ID if provided
     if correlation_id:
-        processors.append(lambda _, __, event_dict: {**event_dict, "correlation_id": correlation_id})
+        processors.append(
+            lambda _, __, event_dict: {**event_dict, "correlation_id": correlation_id}
+        )
 
     # Add final renderer based on output format
     if json_logs:
@@ -79,7 +81,7 @@ def log_event(
     logger: structlog.BoundLogger,
     event: str,
     level: str = "info",
-    metrics: Optional[Dict[str, Any]] = None,
+    metrics: dict[str, Any] | None = None,
     **kwargs: Any,
 ) -> None:
     """
@@ -93,14 +95,14 @@ def log_event(
         **kwargs: Additional fields to log
     """
     log_method = getattr(logger, level.lower())
-    
+
     # Prepare log data
     log_data = {"event": event, **kwargs}
-    
+
     # Add metrics if provided
     if metrics:
         log_data["metrics"] = metrics
-    
+
     log_method(**log_data)
 
 
@@ -186,6 +188,7 @@ def log_performance(logger: structlog.BoundLogger, operation: str):
 
         # Return appropriate wrapper based on function type
         import asyncio
+
         if asyncio.iscoroutinefunction(func):
             return async_wrapper
         else:
