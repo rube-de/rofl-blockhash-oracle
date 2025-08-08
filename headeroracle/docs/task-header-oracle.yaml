@@ -1,0 +1,1080 @@
+# Task Plan for ROFL Blockhash Oracle - Header Oracle Service
+# Generated: 2025-08-08
+# Focus: Off-chain Header Oracle TEE Service Implementation
+
+project:
+  name: "ROFL Header Oracle Service"
+  version: "1.0.0"
+  created: "2025-08-08"
+  description: "TEE-based header oracle monitoring Ethereum BlockDispatched events and submitting to Sapphire"
+  
+milestones:
+  - id: "M1"
+    name: "Core Architecture Complete"
+    target_date: "2025-08-22"
+    tasks: ["HO-CORE-001", "HO-CORE-002", "HO-CORE-003"]
+    
+  - id: "M2"
+    name: "Ethereum Integration Complete"
+    target_date: "2025-08-29"
+    tasks: ["HO-ETH-001", "HO-ETH-002", "HO-ETH-003", "HO-ETH-004"]
+    
+  - id: "M3"
+    name: "ROFL Integration Complete"
+    target_date: "2025-09-05"
+    tasks: ["HO-ROFL-001", "HO-ROFL-002", "HO-ROFL-003", "HO-ROFL-004"]
+    
+  - id: "M4"
+    name: "Testing & QA Complete"
+    target_date: "2025-09-12"
+    tasks: ["HO-TEST-001", "HO-TEST-002", "HO-TEST-003", "HO-TEST-004"]
+    
+  - id: "M5"
+    name: "Production Ready"
+    target_date: "2025-09-19"
+    tasks: ["HO-INFRA-001", "HO-INFRA-002", "HO-INFRA-003", "HO-INFRA-004", "HO-MON-001", "HO-MON-002", "HO-MON-003", "HO-MON-004"]
+
+tasks:
+  # Core Architecture Tasks
+  - id: "HO-CORE-001"
+    title: "Service Bootstrap & Configuration"
+    description: "Set up the base Python service with configuration management and health checks"
+    type: "infrastructure"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-15"
+    dependencies: []
+    subtasks:
+      - id: "HO-CORE-001-1"
+        description: "Set up Python 3.13+ project with venv virtual environment and pip"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-001-2"
+        description: "Implement configuration management (env vars, config files)"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-001-3"
+        description: "Create main service entry point with graceful shutdown"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-001-4"
+        description: "Implement health check endpoint"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-CORE-001-5"
+        description: "Add structured logging framework"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Service starts and stops gracefully"
+      - "Configuration loads from environment variables"
+      - "Health endpoint returns 200 OK"
+      - "Structured JSON logging operational"
+    testing_requirements: "Unit tests for configuration loading, health checks"
+    estimated_hours: 8
+    labels: ["infrastructure", "python", "core"]
+
+  - id: "HO-CORE-002"
+    title: "Event Processing Framework"
+    description: "Implement async event processing with queue management and retry logic"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-17"
+    dependencies: ["HO-CORE-001"]
+    subtasks:
+      - id: "HO-CORE-002-1"
+        description: "Design event queue abstraction"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-002-2"
+        description: "Implement async event loop with asyncio"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-CORE-002-3"
+        description: "Create retry mechanism with exponential backoff"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-002-4"
+        description: "Add circuit breaker for downstream services"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-CORE-002-5"
+        description: "Implement concurrent event processing"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Events processed asynchronously"
+      - "Failed events retry with backoff"
+      - "Circuit breaker prevents cascade failures"
+      - "Queue latency < 5 seconds"
+    testing_requirements: "Unit tests for queue, retry logic, circuit breaker"
+    estimated_hours: 12
+    labels: ["feature", "async", "core"]
+
+  - id: "HO-CORE-003"
+    title: "Error Handling & Recovery"
+    description: "Comprehensive error handling with categorization and recovery strategies"
+    type: "feature"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-19"
+    dependencies: ["HO-CORE-002"]
+    subtasks:
+      - id: "HO-CORE-003-1"
+        description: "Create custom exception hierarchy"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-CORE-003-2"
+        description: "Implement error categorization (retryable/fatal)"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-003-3"
+        description: "Add dead letter queue for failed events"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-003-4"
+        description: "Create recovery strategies for different failure types"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-003-5"
+        description: "Implement alerting for critical errors"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "All errors categorized and logged"
+      - "Retryable errors automatically retry"
+      - "Fatal errors trigger alerts"
+      - "Dead letter queue captures failed events"
+    testing_requirements: "Error injection tests, recovery scenario tests"
+    estimated_hours: 8
+    labels: ["feature", "error-handling", "reliability"]
+
+  # Ethereum Integration Tasks
+  - id: "HO-ETH-001"
+    title: "Web3 Connection Management"
+    description: "Set up reliable Web3 connection with failover and monitoring"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-22"
+    dependencies: ["HO-CORE-001"]
+    subtasks:
+      - id: "HO-ETH-001-1"
+        description: "Set up web3.py with connection pooling"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-001-2"
+        description: "Implement RPC endpoint failover"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-ETH-001-3"
+        description: "Add connection health monitoring"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-001-4"
+        description: "Create abstraction layer for future Helios migration"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-001-5"
+        description: "Implement rate limiting for RPC calls"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Web3 connection established and maintained"
+      - "Automatic failover on connection loss"
+      - "Rate limiting prevents RPC throttling"
+      - "Health metrics available"
+    testing_requirements: "Connection failure tests, failover tests"
+    estimated_hours: 10
+    labels: ["feature", "ethereum", "web3"]
+
+  - id: "HO-ETH-002"
+    title: "Event Monitoring Implementation"
+    description: "Monitor and process BlockDispatched events from Ethereum"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-24"
+    dependencies: ["HO-ETH-001"]
+    subtasks:
+      - id: "HO-ETH-002-1"
+        description: "Create BlockDispatched event filter"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-002-2"
+        description: "Implement event subscription with reconnection logic"
+        status: "pending"
+        estimated_hours: 4
+      - id: "HO-ETH-002-3"
+        description: "Add block reorganization handling"
+        status: "pending"
+        estimated_hours: 4
+      - id: "HO-ETH-002-4"
+        description: "Create event deduplication logic"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-ETH-002-5"
+        description: "Implement lag monitoring (< 5s target)"
+        status: "pending"
+        estimated_hours: 3
+    acceptance_criteria:
+      - "BlockDispatched events captured reliably"
+      - "Reorganizations handled correctly"
+      - "No duplicate event processing"
+      - "Event lag < 5 seconds"
+    testing_requirements: "Event simulation tests, reorg tests"
+    estimated_hours: 16
+    labels: ["feature", "ethereum", "events"]
+
+  - id: "HO-ETH-003"
+    title: "Block Finality Tracker"
+    description: "Track and wait for 12-confirmation finality"
+    type: "feature"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-26"
+    dependencies: ["HO-ETH-002"]
+    subtasks:
+      - id: "HO-ETH-003-1"
+        description: "Implement 12-confirmation waiting logic"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-ETH-003-2"
+        description: "Create finality state machine"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-ETH-003-3"
+        description: "Add block timestamp validation"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-003-4"
+        description: "Implement finality timeout handling"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-003-5"
+        description: "Create metrics for finality times"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Waits for 12 confirmations before processing"
+      - "Handles finality timeouts gracefully"
+      - "Metrics track finality performance"
+    testing_requirements: "Finality simulation tests, timeout tests"
+    estimated_hours: 12
+    labels: ["feature", "ethereum", "finality"]
+
+  - id: "HO-ETH-004"
+    title: "Receipt Root Fetching"
+    description: "Fetch and validate receiptsRoot from finalized blocks"
+    type: "feature"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-28"
+    dependencies: ["HO-ETH-003"]
+    subtasks:
+      - id: "HO-ETH-004-1"
+        description: "Implement eth_getBlockByNumber calls"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-004-2"
+        description: "Extract and validate receiptsRoot"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-004-3"
+        description: "Add caching for recent blocks"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-004-4"
+        description: "Implement batch fetching optimization"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-004-5"
+        description: "Create validation for receipt root format"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Successfully fetches receiptsRoot"
+      - "Validates root format"
+      - "Caching improves performance"
+    testing_requirements: "Mock RPC response tests, validation tests"
+    estimated_hours: 8
+    labels: ["feature", "ethereum", "receipts"]
+
+  # ROFL Integration Tasks
+  - id: "HO-ROFL-001"
+    title: "Transaction Submission Abstraction"
+    description: "Create abstraction layer for dual-mode transaction submission (ROFL/Local)"
+    type: "infrastructure"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-30"
+    dependencies: ["HO-CORE-001"]
+    subtasks:
+      - id: "HO-ROFL-001-1"
+        description: "Create abstraction interface for transaction submission"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-001-2"
+        description: "Implement environment detection (ROFL runtime vs local)"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-001-3"
+        description: "Implement ROFL REST API client for production mode"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ROFL-001-4"
+        description: "Implement Web3 client for local mode"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-001-5"
+        description: "Create mode-specific configuration loader"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Automatic detection of runtime environment"
+      - "Seamless switching between ROFL and local modes"
+      - "Both submission methods tested and functional"
+      - "Configuration properly loaded based on environment"
+    testing_requirements: "Unit tests for both modes, environment detection tests"
+    estimated_hours: 6
+    labels: ["infrastructure", "abstraction", "dual-mode"]
+
+  - id: "HO-LOCAL-001"
+    title: "Local Development Environment"
+    description: "Set up Docker Compose environment for local testing without ROFL"
+    type: "infrastructure"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-31"
+    dependencies: ["HO-CORE-001"]
+    subtasks:
+      - id: "HO-LOCAL-001-1"
+        description: "Create Docker Compose configuration for header oracle"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-LOCAL-001-2"
+        description: "Set up Web3 client for Sapphire localnet (http://localhost:8545)"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-LOCAL-001-3"
+        description: "Configure test mnemonic for local transaction signing"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-LOCAL-001-4"
+        description: "Add RoflAdapter contract address as environment variable"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-LOCAL-001-5"
+        description: "Create local mode transaction submission logic"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Docker Compose starts header oracle successfully"
+      - "Connects to local Sapphire at http://localhost:8545"
+      - "Uses test mnemonic for signing transactions"
+      - "Successfully submits headers to local RoflAdapter"
+    testing_requirements: "Local integration tests, Docker Compose validation"
+    estimated_hours: 8
+    labels: ["infrastructure", "docker", "local-testing"]
+
+  - id: "HO-ROFL-002"
+    title: "Dual-Mode Transaction Submission"
+    description: "Implement transaction submission logic for both ROFL and local modes"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-01"
+    dependencies: ["HO-ROFL-001", "HO-LOCAL-001"]
+    subtasks:
+      - id: "HO-ROFL-002-1"
+        description: "Build transaction payload for storeBlockHeader calls"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ROFL-002-2"
+        description: "Implement ROFL mode submission via REST API"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ROFL-002-3"
+        description: "Implement local mode submission via Web3"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ROFL-002-4"
+        description: "Add unified error handling for both modes"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-002-5"
+        description: "Create retry mechanism with mode-specific logic"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Transactions work in both ROFL and local modes"
+      - "Automatic mode selection based on environment"
+      - "Proper error handling for each mode"
+      - "Transaction confirmation tracking"
+    testing_requirements: "Unit tests for both modes, integration tests"
+    estimated_hours: 8
+    labels: ["feature", "dual-mode", "transactions"]
+
+  - id: "HO-ROFL-003"
+    title: "Header Submission Pipeline"
+    description: "Build header submission pipeline using ROFL REST API to RoflAdapter"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-03"
+    dependencies: ["HO-ROFL-002", "HO-ETH-004"]
+    subtasks:
+      - id: "HO-ROFL-003-1"
+        description: "Create RoflAdapter contract ABI interface"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ROFL-003-2"
+        description: "Build storeBlockHeader transaction payload"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-ROFL-003-3"
+        description: "Implement gas estimation for Sapphire transactions"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-ROFL-003-4"
+        description: "Create submission queue with retry logic"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-ROFL-003-5"
+        description: "Add idempotency checks before submission"
+        status: "pending"
+        estimated_hours: 3
+    acceptance_criteria:
+      - "Headers submitted via ROFL REST API /api/v1/tx"
+      - "Transactions authenticated automatically by ROFL"
+      - "Gas properly estimated for Sapphire"
+      - "Idempotent submissions prevent duplicates"
+    testing_requirements: "REST API integration tests, contract interaction tests"
+    estimated_hours: 14
+    labels: ["feature", "rofl", "rest-api"]
+
+  - id: "HO-ROFL-004"
+    title: "Transaction Management"
+    description: "Monitor and manage submitted transactions"
+    type: "feature"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-05"
+    dependencies: ["HO-ROFL-003"]
+    subtasks:
+      - id: "HO-ROFL-004-1"
+        description: "Implement transaction monitoring"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ROFL-004-2"
+        description: "Add confirmation tracking"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ROFL-004-3"
+        description: "Create resubmission logic for stuck transactions"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-ROFL-004-4"
+        description: "Implement nonce management"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ROFL-004-5"
+        description: "Add transaction metrics and logging"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Transactions monitored to confirmation"
+      - "Stuck transactions resubmitted"
+      - "Nonce conflicts resolved"
+      - "Metrics track success rates"
+    testing_requirements: "Transaction failure tests, resubmission tests"
+    estimated_hours: 10
+    labels: ["feature", "rofl", "transactions"]
+
+  # Testing Tasks
+  - id: "HO-TEST-001"
+    title: "Unit Test Suite"
+    description: "Comprehensive unit tests for all components"
+    type: "test"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-07"
+    dependencies: ["HO-CORE-003", "HO-ETH-004", "HO-ROFL-004"]
+    subtasks:
+      - id: "HO-TEST-001-1"
+        description: "Create test fixtures for events and blocks"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-001-2"
+        description: "Mock Ethereum RPC responses"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-001-3"
+        description: "Mock ROFL SDK interactions"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-001-4"
+        description: "Test error handling paths"
+        status: "pending"
+        estimated_hours: 4
+      - id: "HO-TEST-001-5"
+        description: "Test retry and recovery logic"
+        status: "pending"
+        estimated_hours: 3
+    acceptance_criteria:
+      - "Code coverage > 90%"
+      - "All critical paths tested"
+      - "Error scenarios covered"
+      - "Mocks properly isolated"
+    testing_requirements: "pytest, coverage reports"
+    estimated_hours: 16
+    labels: ["test", "unit-test", "quality"]
+
+  - id: "HO-TEST-002"
+    title: "Integration Tests"
+    description: "End-to-end integration testing with test networks"
+    type: "test"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-09"
+    dependencies: ["HO-TEST-001"]
+    subtasks:
+      - id: "HO-TEST-002-1"
+        description: "Set up test Ethereum node (Ganache/Hardhat)"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-002-2"
+        description: "Create contract deployment fixtures"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-002-3"
+        description: "Test end-to-end event processing"
+        status: "pending"
+        estimated_hours: 5
+      - id: "HO-TEST-002-4"
+        description: "Test finality waiting behavior"
+        status: "pending"
+        estimated_hours: 4
+      - id: "HO-TEST-002-5"
+        description: "Validate performance targets (60s typical)"
+        status: "pending"
+        estimated_hours: 5
+    acceptance_criteria:
+      - "Full flow works on test network"
+      - "Performance targets met"
+      - "All components integrated"
+    testing_requirements: "Docker compose setup, test contracts"
+    estimated_hours: 20
+    labels: ["test", "integration", "e2e"]
+
+  - id: "HO-TEST-003"
+    title: "Load & Performance Testing"
+    description: "Validate performance under load"
+    type: "performance"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-11"
+    dependencies: ["HO-TEST-002"]
+    subtasks:
+      - id: "HO-TEST-003-1"
+        description: "Create event generation scripts"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-003-2"
+        description: "Implement performance benchmarks"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-003-3"
+        description: "Test concurrent event processing"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-003-4"
+        description: "Validate 99.9% uptime target"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-003-5"
+        description: "Test resource usage under load"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Handles expected load"
+      - "Latency targets met under load"
+      - "Resource usage acceptable"
+      - "99.9% uptime achievable"
+    testing_requirements: "Load testing tools, metrics collection"
+    estimated_hours: 12
+    labels: ["test", "performance", "load"]
+
+  - id: "HO-TEST-004"
+    title: "Chaos Engineering Tests"
+    description: "Test failure scenarios and recovery"
+    type: "test"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-12"
+    dependencies: ["HO-TEST-002"]
+    subtasks:
+      - id: "HO-TEST-004-1"
+        description: "Test RPC endpoint failures"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-004-2"
+        description: "Simulate network partitions"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-004-3"
+        description: "Test block reorganizations"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-004-4"
+        description: "Validate recovery from TEE restarts"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-004-5"
+        description: "Test transaction failures and retries"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Recovers from all failure scenarios"
+      - "No data loss during failures"
+      - "Automatic recovery functional"
+    testing_requirements: "Chaos engineering tools, failure injection"
+    estimated_hours: 14
+    labels: ["test", "chaos", "reliability"]
+
+  # Infrastructure Tasks
+  - id: "HO-INFRA-001"
+    title: "Docker Configuration"
+    description: "Create Docker image for TEE deployment"
+    type: "infrastructure"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-13"
+    dependencies: ["HO-CORE-001"]
+    subtasks:
+      - id: "HO-INFRA-001-1"
+        description: "Create multi-stage Dockerfile"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-001-2"
+        description: "Optimize image size"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-001-3"
+        description: "Configure TEE runtime requirements"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-001-4"
+        description: "Set up volume mounts for keys"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-001-5"
+        description: "Create docker-compose for local testing"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Docker image builds successfully"
+      - "TEE requirements satisfied"
+      - "Local testing functional"
+    testing_requirements: "Container security scanning"
+    estimated_hours: 8
+    labels: ["infrastructure", "docker", "deployment"]
+
+  - id: "HO-INFRA-002"
+    title: "CI/CD Pipeline"
+    description: "Automated testing and deployment pipeline"
+    type: "infrastructure"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-14"
+    dependencies: ["HO-INFRA-001", "HO-TEST-001"]
+    subtasks:
+      - id: "HO-INFRA-002-1"
+        description: "Set up GitHub Actions workflow"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-002-2"
+        description: "Configure automated testing"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-002-3"
+        description: "Create Docker image build and push"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-002-4"
+        description: "Add security scanning"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-002-5"
+        description: "Implement deployment automation"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "CI runs on every commit"
+      - "Tests pass before deployment"
+      - "Security scanning enabled"
+      - "Automated deployment works"
+    testing_requirements: "Pipeline validation tests"
+    estimated_hours: 10
+    labels: ["infrastructure", "ci-cd", "automation"]
+
+  - id: "HO-INFRA-003"
+    title: "Deployment Configuration"
+    description: "Production deployment setup"
+    type: "infrastructure"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-16"
+    dependencies: ["HO-INFRA-001"]
+    subtasks:
+      - id: "HO-INFRA-003-1"
+        description: "Create Kubernetes manifests"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-INFRA-003-2"
+        description: "Configure resource limits"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-003-3"
+        description: "Set up secrets management"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-INFRA-003-4"
+        description: "Implement rolling updates"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-003-5"
+        description: "Add readiness/liveness probes"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Deployable to Kubernetes"
+      - "Secrets securely managed"
+      - "Zero-downtime updates"
+      - "Health checks functional"
+    testing_requirements: "Deployment validation"
+    estimated_hours: 12
+    labels: ["infrastructure", "kubernetes", "production"]
+
+  - id: "HO-INFRA-004"
+    title: "Environment Setup"
+    description: "Configure testnet and mainnet environments"
+    type: "infrastructure"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-17"
+    dependencies: ["HO-INFRA-003"]
+    subtasks:
+      - id: "HO-INFRA-004-1"
+        description: "Configure testnet deployment"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-004-2"
+        description: "Set up mainnet deployment"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-004-3"
+        description: "Create environment-specific configs"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-INFRA-004-4"
+        description: "Implement feature flags"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-004-5"
+        description: "Document deployment procedures"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Testnet deployment functional"
+      - "Mainnet ready for deployment"
+      - "Environment configs managed"
+      - "Deployment documented"
+    testing_requirements: "Environment validation"
+    estimated_hours: 8
+    labels: ["infrastructure", "environment", "configuration"]
+
+  # Monitoring Tasks
+  - id: "HO-MON-001"
+    title: "Metrics Implementation"
+    description: "Implement comprehensive metrics collection"
+    type: "monitoring"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-18"
+    dependencies: ["HO-CORE-002"]
+    subtasks:
+      - id: "HO-MON-001-1"
+        description: "Set up Prometheus metrics"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-001-2"
+        description: "Create custom metrics for SLOs"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-001-3"
+        description: "Implement event processing metrics"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-001-4"
+        description: "Add latency histograms"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-001-5"
+        description: "Create dashboard templates"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "All key metrics collected"
+      - "SLO metrics available"
+      - "Dashboards functional"
+      - "Latency tracked"
+    testing_requirements: "Metrics validation"
+    estimated_hours: 10
+    labels: ["monitoring", "metrics", "observability"]
+
+  - id: "HO-MON-002"
+    title: "Logging Infrastructure"
+    description: "Structured logging with aggregation"
+    type: "monitoring"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-18"
+    dependencies: ["HO-CORE-001"]
+    subtasks:
+      - id: "HO-MON-002-1"
+        description: "Implement structured logging"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-002-2"
+        description: "Add trace correlation IDs"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-002-3"
+        description: "Configure log aggregation"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-002-4"
+        description: "Create log parsing rules"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-002-5"
+        description: "Set up log retention policies"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Structured JSON logs"
+      - "Trace IDs correlate requests"
+      - "Logs aggregated centrally"
+      - "Retention policies set"
+    testing_requirements: "Log format validation"
+    estimated_hours: 8
+    labels: ["monitoring", "logging", "observability"]
+
+  - id: "HO-MON-003"
+    title: "Alerting Configuration"
+    description: "Set up alerting for critical issues"
+    type: "monitoring"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-19"
+    dependencies: ["HO-MON-001"]
+    subtasks:
+      - id: "HO-MON-003-1"
+        description: "Define SLO-based alerts"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-003-2"
+        description: "Create runbook for each alert"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-003-3"
+        description: "Configure PagerDuty integration"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-003-4"
+        description: "Set up escalation policies"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-003-5"
+        description: "Implement alert suppression rules"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Critical alerts configured"
+      - "Runbooks documented"
+      - "Escalation working"
+      - "Alert fatigue minimized"
+    testing_requirements: "Alert testing"
+    estimated_hours: 8
+    labels: ["monitoring", "alerting", "operations"]
+
+  - id: "HO-MON-004"
+    title: "Performance Monitoring"
+    description: "APM and performance tracking"
+    type: "monitoring"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-19"
+    dependencies: ["HO-MON-001"]
+    subtasks:
+      - id: "HO-MON-004-1"
+        description: "Implement APM integration"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-004-2"
+        description: "Add distributed tracing"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-MON-004-3"
+        description: "Create performance baselines"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-004-4"
+        description: "Monitor TEE resource usage"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-004-5"
+        description: "Track transaction success rates"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "APM tracking performance"
+      - "Traces span services"
+      - "Baselines established"
+      - "TEE metrics available"
+    testing_requirements: "Performance validation"
+    estimated_hours: 10
+    labels: ["monitoring", "performance", "apm"]
+
+  # Risk Mitigation Tasks
+  - id: "HO-RISK-001"
+    title: "Fallback Mechanisms"
+    description: "Implement backup and recovery mechanisms"
+    type: "security"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-19"
+    dependencies: ["HO-ROFL-004", "HO-ETH-004"]
+    subtasks:
+      - id: "HO-RISK-001-1"
+        description: "Implement manual header submission endpoint"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-RISK-001-2"
+        description: "Create backup RPC endpoint list"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-RISK-001-3"
+        description: "Add manual retry triggers"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-RISK-001-4"
+        description: "Implement emergency shutdown"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-RISK-001-5"
+        description: "Create data export for recovery"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Manual overrides available"
+      - "Backup systems functional"
+      - "Clean shutdown possible"
+      - "Data recoverable"
+    testing_requirements: "Fallback scenario tests"
+    estimated_hours: 12
+    labels: ["security", "reliability", "recovery"]
+
+  - id: "HO-RISK-002"
+    title: "Security Hardening"
+    description: "Security enhancements and hardening"
+    type: "security"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-19"
+    dependencies: ["HO-ROFL-002"]
+    subtasks:
+      - id: "HO-RISK-002-1"
+        description: "Implement input validation for all external data"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-RISK-002-2"
+        description: "Add rate limiting for API calls"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-RISK-002-3"
+        description: "Create comprehensive audit logging"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-RISK-002-4"
+        description: "Implement access control and authentication checks"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-RISK-002-5"
+        description: "Add vulnerability scanning to CI/CD"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "All inputs validated"
+      - "Rate limiting active"
+      - "Audit trail complete"
+      - "Access controls enforced"
+      - "Vulnerabilities scanned"
+    testing_requirements: "Security testing, penetration testing"
+    estimated_hours: 13
+    labels: ["security", "hardening", "compliance"]
+
+# Summary Statistics
+summary:
+  total_tasks: 26  # Added HO-LOCAL-001
+  total_estimated_hours: 280  # Adjusted after ROFL simplification and local env addition
+  critical_tasks: 10
+  high_priority_tasks: 12  # Added HO-LOCAL-001 as high priority
+  by_type:
+    feature: 10
+    infrastructure: 7  # Added local environment task
+    test: 4
+    monitoring: 4
+    security: 2
+  by_milestone:
+    M1: 3  # Core Architecture
+    M2: 4  # Ethereum Integration
+    M3: 5  # ROFL Integration + Local Environment
+    M4: 4  # Testing & QA
+    M5: 10 # Production Ready
+  
+  notes:
+    - "ROFL deployment handled externally - focus on client integration"
+    - "Dual-mode support: ROFL runtime (production) and local Docker (development)"
+    - "Local mode uses test mnemonic and Web3 direct calls to Sapphire"
+    - "Production mode uses ROFL REST API - no keys or signing needed"
+    - "Local Sapphire URL: http://localhost:8545"
+    - "See https://docs.oasis.io/build/rofl/features/rest for ROFL API docs"

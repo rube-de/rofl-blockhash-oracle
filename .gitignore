@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Hardhat
+cache/
+artifacts/
+deployments/
+coverage/
+coverage.json
+typechain-types/
+.coverage_cache/
+.coverage_contracts/
+
+# Gas reports
+gas-report.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# Build outputs
+dist/
+build/
+
+# Local development
+.local/
+local/
+
+# Private keys and mnemonics (security)
+*.key
+mnemonic.txt
+private-key.txt
+
+# Local development files
+CLAUDE.local.md

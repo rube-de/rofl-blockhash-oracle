@@ -1,0 +1,899 @@
+# Task Plan for ROFL Blockhash Oracle - Relayer Service
+# Generated: 2025-08-08
+# Focus: Off-chain Relayer Service for Receipt Proof Submission
+
+project:
+  name: "ROFL Relayer Service"
+  version: "1.0.0"
+  created: "2025-08-08"
+  description: "TEE-based relayer monitoring Ping events, building MPT proofs, and submitting to PingReceiver"
+  
+milestones:
+  - id: "M1"
+    name: "Foundation Complete"
+    target_date: "2025-08-22"
+    tasks: ["RELAY-001", "RELAY-002", "RELAY-003"]
+    
+  - id: "M2"
+    name: "Core Components Complete"
+    target_date: "2025-09-02"
+    tasks: ["RELAY-004", "RELAY-005", "RELAY-006", "RELAY-007", "RELAY-008", "RELAY-009"]
+    
+  - id: "M3"
+    name: "Integration & Testing Complete"
+    target_date: "2025-09-09"
+    tasks: ["RELAY-010", "RELAY-011", "RELAY-012", "RELAY-013"]
+    
+  - id: "M4"
+    name: "Deployment Ready"
+    target_date: "2025-09-14"
+    tasks: ["RELAY-014", "RELAY-015", "RELAY-016", "RELAY-017"]
+    
+  - id: "M5"
+    name: "Production Hardened"
+    target_date: "2025-09-19"
+    tasks: ["RELAY-018", "RELAY-019", "RELAY-020"]
+
+tasks:
+  # Foundation Tasks
+  - id: "RELAY-001"
+    title: "Project Setup & Configuration"
+    description: "Initialize Python project with proper structure and configuration management"
+    type: "infrastructure"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-20"
+    dependencies: []
+    subtasks:
+      - id: "RELAY-001-1"
+        description: "Initialize Python 3.13+ project with venv virtual environment and pip"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-001-2"
+        description: "Configure development environment with Python 3.13+ and dependencies"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-001-3"
+        description: "Set up logging framework (structured JSON logging)"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-001-4"
+        description: "Create configuration management (YAML/ENV support)"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-001-5"
+        description: "Set up linting and formatting (black, flake8, mypy)"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Python project properly structured"
+      - "Configuration loading from files and environment"
+      - "Logging framework operational"
+      - "Development tools configured"
+    testing_requirements: "Configuration loading tests, logging tests"
+    estimated_hours: 7
+    labels: ["infrastructure", "python", "setup"]
+
+  - id: "RELAY-002"
+    title: "On-Chain State Reader"
+    description: "Read processed event state from PingReceiver contract"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-21"
+    dependencies: ["RELAY-001"]
+    subtasks:
+      - id: "RELAY-002-1"
+        description: "Implement PingReceiver contract interface for state queries"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-002-2"
+        description: "Query processedPings mapping or PingReceived events"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-002-3"
+        description: "Check if (sender, blockNumber) tuple already processed"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-002-4"
+        description: "Implement efficient event log filtering"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-002-5"
+        description: "Add retry logic for RPC failures"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Can query on-chain state for processed events"
+      - "Idempotency guaranteed through on-chain checks"
+      - "Efficient filtering of historical events"
+      - "Handles RPC failures gracefully"
+    testing_requirements: "Contract query tests, event filtering tests"
+    estimated_hours: 8
+    labels: ["feature", "on-chain", "state"]
+
+  - id: "RELAY-003"
+    title: "Web3 Connection Management"
+    description: "Implement reliable Web3 connections to Ethereum and Sapphire"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-22"
+    dependencies: ["RELAY-001"]
+    subtasks:
+      - id: "RELAY-003-1"
+        description: "Implement multi-endpoint RPC client with failover"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-003-2"
+        description: "Add connection pooling and retry logic"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-003-3"
+        description: "Implement health checks for RPC endpoints"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-003-4"
+        description: "Create chain-specific configuration"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Connections to both Ethereum and Sapphire established"
+      - "Automatic failover on connection loss"
+      - "Health monitoring active"
+    testing_requirements: "Connection failure tests, failover tests"
+    estimated_hours: 5
+    labels: ["feature", "web3", "connectivity"]
+
+  # Core Component Tasks
+  - id: "RELAY-004"
+    title: "Event Monitoring & Pending Queue"
+    description: "Monitor Ethereum for Ping events and queue them pending header confirmation"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-25"
+    dependencies: ["RELAY-003"]
+    subtasks:
+      - id: "RELAY-004-1"
+        description: "Implement Ethereum event filter for Ping events"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-004-2"
+        description: "Create block polling mechanism with configurable intervals"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-004-3"
+        description: "Add event decoding and validation"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-004-4"
+        description: "Implement in-memory pending queue for events awaiting headers"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-004-5"
+        description: "Add event state tracking (pending/processing/completed)"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-004-6"
+        description: "Implement startup recovery (rebuild queue from on-chain state)"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Ping events reliably captured and queued"
+      - "Pending queue tracks events awaiting headers"
+      - "Startup recovery rebuilds queue correctly"
+      - "No events lost on restart"
+    testing_requirements: "Event simulation tests, queue recovery tests"
+    estimated_hours: 11
+    labels: ["feature", "ethereum", "events", "queue"]
+
+  - id: "RELAY-005"
+    title: "MPT Proof Builder - Core Implementation"
+    description: "Build Merkle-Patricia-Trie proofs for receipt inclusion"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-28"
+    dependencies: ["RELAY-001"]
+    subtasks:
+      - id: "RELAY-005-1"
+        description: "Implement RLP encoding/decoding"
+        status: "pending"
+        estimated_hours: 4
+      - id: "RELAY-005-2"
+        description: "Create Merkle-Patricia-Trie node structures"
+        status: "pending"
+        estimated_hours: 6
+      - id: "RELAY-005-3"
+        description: "Implement trie path traversal algorithm"
+        status: "pending"
+        estimated_hours: 8
+      - id: "RELAY-005-4"
+        description: "Build receipt proof generation"
+        status: "pending"
+        estimated_hours: 10
+      - id: "RELAY-005-5"
+        description: "Add proof serialization for contract consumption"
+        status: "pending"
+        estimated_hours: 4
+      - id: "RELAY-005-6"
+        description: "Implement proof verification locally (for testing)"
+        status: "pending"
+        estimated_hours: 6
+    acceptance_criteria:
+      - "MPT proofs generated correctly"
+      - "Proofs verifiable on-chain"
+      - "Compatible with HashiProver contract"
+    testing_requirements: "Test vectors from Ethereum mainnet, proof verification tests"
+    estimated_hours: 38
+    labels: ["feature", "cryptography", "mpt", "complex"]
+
+  - id: "RELAY-006"
+    title: "MPT Proof Builder - Optimizations"
+    description: "Optimize proof generation for size and performance"
+    type: "performance"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-30"
+    dependencies: ["RELAY-005"]
+    subtasks:
+      - id: "RELAY-006-1"
+        description: "Optimize proof size (remove unnecessary nodes)"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-006-2"
+        description: "Implement proof caching mechanism"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-006-3"
+        description: "Add parallel proof generation for multiple receipts"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-006-4"
+        description: "Optimize memory usage for large tries"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-006-5"
+        description: "Add compression for proof storage"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Proof size minimized"
+      - "Generation time < 5 seconds"
+      - "Memory usage optimized"
+    testing_requirements: "Performance benchmarks, memory profiling"
+    estimated_hours: 12
+    labels: ["performance", "optimization", "mpt"]
+
+  - id: "RELAY-007"
+    title: "Header Verification & Queue Processing"
+    description: "Check header availability for pending queue and process ready events"
+    type: "feature"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-31"
+    dependencies: ["RELAY-003", "RELAY-004"]
+    subtasks:
+      - id: "RELAY-007-1"
+        description: "Implement RoflAdapter contract interface for header queries"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-007-2"
+        description: "Create batch header availability checker for pending queue"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-007-3"
+        description: "Implement periodic retry mechanism (every minute)"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-007-4"
+        description: "Move events from pending to processing when headers ready"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-007-5"
+        description: "Add header caching to reduce RPC calls"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Efficiently checks headers for all pending events"
+      - "Retries every minute for missing headers"
+      - "Moves ready events to processing queue"
+      - "Minimizes RPC calls with caching"
+    testing_requirements: "Queue processing tests, retry mechanism tests"
+    estimated_hours: 8
+    labels: ["feature", "sapphire", "queue-processing"]
+
+  - id: "RELAY-008"
+    title: "Transaction Submitter Module"
+    description: "Submit proofs to PingReceiver contract on Sapphire"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-01"
+    dependencies: ["RELAY-003"]
+    subtasks:
+      - id: "RELAY-008-1"
+        description: "Implement PingReceiver contract interface"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-008-2"
+        description: "Create transaction builder with gas estimation"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-008-3"
+        description: "Add nonce management and recovery"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-008-4"
+        description: "Implement transaction monitoring and confirmation"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-008-5"
+        description: "Add retry logic for failed transactions"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-008-6"
+        description: "Create gas price optimization strategy"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Proofs successfully submitted to PingReceiver"
+      - "Gas usage ≤ 350,000"
+      - "Failed transactions automatically retried"
+      - "Nonce conflicts resolved"
+    testing_requirements: "Contract interaction tests, gas estimation tests"
+    estimated_hours: 14
+    labels: ["feature", "sapphire", "transactions"]
+
+  - id: "RELAY-009"
+    title: "In-Memory Cache Implementation"
+    description: "Implement in-memory caching for recent events and state"
+    type: "feature"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-02"
+    dependencies: ["RELAY-002"]
+    subtasks:
+      - id: "RELAY-009-1"
+        description: "Implement LRU cache for recently processed events"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-009-2"
+        description: "Store last processed block number in memory"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-009-3"
+        description: "Cache recent relay IDs to avoid on-chain checks"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-009-4"
+        description: "Implement cache TTL and size limits"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-009-5"
+        description: "Add cache metrics and monitoring"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "In-memory cache reduces on-chain queries"
+      - "Cache clears on restart (stateless)"
+      - "No memory leaks with proper limits"
+      - "Cache hit rate metrics available"
+    testing_requirements: "Cache behavior tests, memory limit tests"
+    estimated_hours: 6
+    labels: ["feature", "cache", "performance"]
+
+  # Integration Tasks
+  - id: "RELAY-010"
+    title: "Service Orchestrator with Queue Management"
+    description: "Main service loop with pending queue and header waiting logic"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-04"
+    dependencies: ["RELAY-002", "RELAY-004", "RELAY-005", "RELAY-007", "RELAY-008", "RELAY-009"]
+    subtasks:
+      - id: "RELAY-010-1"
+        description: "Create main service loop with proper shutdown handling"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-010-2"
+        description: "Implement pipeline: Monitor → Queue → Wait for Header → Build Proof → Submit"
+        status: "pending"
+        estimated_hours: 4
+      - id: "RELAY-010-3"
+        description: "Add startup recovery (scan recent events, check processed, rebuild queue)"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-010-4"
+        description: "Implement concurrent proof building for ready events"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-010-5"
+        description: "Add periodic header checking task (every minute)"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-010-6"
+        description: "Add health check endpoints with queue metrics"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Pending queue properly managed"
+      - "Startup recovery rebuilds state from on-chain"
+      - "Header checking runs periodically"
+      - "Events processed only when headers available"
+      - "No events lost on restart"
+    testing_requirements: "Queue management tests, recovery tests, integration tests"
+    estimated_hours: 13
+    labels: ["feature", "orchestration", "queue-management"]
+
+  - id: "RELAY-011"
+    title: "Unit Testing Suite"
+    description: "Comprehensive unit tests for all components"
+    type: "test"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-06"
+    dependencies: ["RELAY-004", "RELAY-005", "RELAY-007", "RELAY-008", "RELAY-009"]
+    subtasks:
+      - id: "RELAY-011-1"
+        description: "Test MPT proof generation with known test vectors"
+        status: "pending"
+        estimated_hours: 4
+      - id: "RELAY-011-2"
+        description: "Test event monitoring with mock data"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-011-3"
+        description: "Test state management and idempotency"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-011-4"
+        description: "Test error handling and recovery paths"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-011-5"
+        description: "Achieve >90% code coverage"
+        status: "pending"
+        estimated_hours: 3
+    acceptance_criteria:
+      - "Code coverage > 90%"
+      - "All critical paths tested"
+      - "Test vectors from mainnet passing"
+    testing_requirements: "pytest, coverage reports"
+    estimated_hours: 14
+    labels: ["test", "unit-test", "quality"]
+
+  - id: "RELAY-012"
+    title: "Integration Testing"
+    description: "End-to-end testing with test networks"
+    type: "test"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-08"
+    dependencies: ["RELAY-010", "RELAY-011"]
+    subtasks:
+      - id: "RELAY-012-1"
+        description: "Create test fixtures with real blockchain data"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-012-2"
+        description: "Test end-to-end flow with local nodes"
+        status: "pending"
+        estimated_hours: 4
+      - id: "RELAY-012-3"
+        description: "Test crash recovery scenarios"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-012-4"
+        description: "Test performance under load"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-012-5"
+        description: "Validate gas consumption stays under 350k"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "End-to-end flow working on testnet"
+      - "Gas target met (≤ 350k)"
+      - "Crash recovery verified"
+    testing_requirements: "Docker compose setup, testnet access"
+    estimated_hours: 15
+    labels: ["test", "integration", "e2e"]
+
+  - id: "RELAY-013"
+    title: "Performance Testing & Optimization"
+    description: "Validate and optimize performance targets"
+    type: "performance"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-09"
+    dependencies: ["RELAY-012"]
+    subtasks:
+      - id: "RELAY-013-1"
+        description: "Benchmark end-to-end latency"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-013-2"
+        description: "Profile CPU and memory usage"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-013-3"
+        description: "Optimize bottlenecks"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-013-4"
+        description: "Test with high event volumes"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-013-5"
+        description: "Validate < 30 second target"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "End-to-end < 30 seconds"
+      - "Performance under load acceptable"
+      - "Resource usage optimized"
+    testing_requirements: "Load testing tools, profiling tools"
+    estimated_hours: 10
+    labels: ["performance", "optimization", "testing"]
+
+  # Deployment Tasks
+  - id: "RELAY-014"
+    title: "Docker Containerization"
+    description: "Create Docker image for deployment"
+    type: "infrastructure"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-11"
+    dependencies: ["RELAY-010"]
+    subtasks:
+      - id: "RELAY-014-1"
+        description: "Create multi-stage Dockerfile"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-014-2"
+        description: "Optimize image size"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-014-3"
+        description: "Add health check commands"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-014-4"
+        description: "Create docker-compose for local development"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-014-5"
+        description: "Add volume mounts for state persistence"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Docker image builds successfully"
+      - "Container runs with persistent state"
+      - "Docker compose functional for local dev"
+    testing_requirements: "Container security scanning"
+    estimated_hours: 7
+    labels: ["infrastructure", "docker", "deployment"]
+
+  - id: "RELAY-015"
+    title: "Monitoring & Observability"
+    description: "Implement comprehensive monitoring"
+    type: "monitoring"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-12"
+    dependencies: ["RELAY-010"]
+    subtasks:
+      - id: "RELAY-015-1"
+        description: "Implement Prometheus metrics"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-015-2"
+        description: "Add performance metrics (latency, gas usage)"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-015-3"
+        description: "Create alerting rules"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-015-4"
+        description: "Add distributed tracing support"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-015-5"
+        description: "Implement structured logging with correlation IDs"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "All key metrics exposed"
+      - "Alerting configured"
+      - "Tracing operational"
+    testing_requirements: "Metrics validation, alert testing"
+    estimated_hours: 8
+    labels: ["monitoring", "observability", "metrics"]
+
+  - id: "RELAY-016"
+    title: "Deployment Scripts & CI/CD"
+    description: "Automation for deployment and CI/CD"
+    type: "infrastructure"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-13"
+    dependencies: ["RELAY-014"]
+    subtasks:
+      - id: "RELAY-016-1"
+        description: "Create deployment scripts"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-016-2"
+        description: "Set up GitHub Actions CI pipeline"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-016-3"
+        description: "Add automated testing in CI"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-016-4"
+        description: "Create deployment documentation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-016-5"
+        description: "Set up secret management"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "CI pipeline running tests"
+      - "Deployment automated"
+      - "Secrets managed securely"
+    testing_requirements: "Pipeline validation"
+    estimated_hours: 8
+    labels: ["infrastructure", "ci-cd", "automation"]
+
+  - id: "RELAY-017"
+    title: "Documentation"
+    description: "Complete documentation for the relayer service"
+    type: "docs"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-14"
+    dependencies: ["RELAY-010", "RELAY-014"]
+    subtasks:
+      - id: "RELAY-017-1"
+        description: "Create API documentation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-017-2"
+        description: "Write deployment guide"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-017-3"
+        description: "Document configuration options"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-017-4"
+        description: "Create troubleshooting guide"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-017-5"
+        description: "Add architecture diagrams"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Documentation complete and clear"
+      - "All configuration options documented"
+      - "Troubleshooting guide helpful"
+    testing_requirements: "Documentation review"
+    estimated_hours: 5
+    labels: ["docs", "documentation"]
+
+  # Hardening Tasks
+  - id: "RELAY-018"
+    title: "Security Hardening"
+    description: "Security enhancements and hardening"
+    type: "security"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-17"
+    dependencies: ["RELAY-010"]
+    subtasks:
+      - id: "RELAY-018-1"
+        description: "Implement rate limiting"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-018-2"
+        description: "Add input validation and sanitization"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-018-3"
+        description: "Secure key management"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-018-4"
+        description: "Add audit logging"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-018-5"
+        description: "Implement access controls"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Security best practices implemented"
+      - "Rate limiting active"
+      - "Audit trail complete"
+    testing_requirements: "Security testing, penetration testing"
+    estimated_hours: 8
+    labels: ["security", "hardening"]
+
+  - id: "RELAY-019"
+    title: "User Self-Relay Support"
+    description: "Enable users to submit their own proofs"
+    type: "feature"
+    priority: "medium"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-18"
+    dependencies: ["RELAY-010"]
+    subtasks:
+      - id: "RELAY-019-1"
+        description: "Design API for user-submitted proofs"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-019-2"
+        description: "Implement proof validation endpoint"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-019-3"
+        description: "Add user authentication/authorization"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-019-4"
+        description: "Create user documentation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-019-5"
+        description: "Add usage tracking"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Users can submit their own proofs"
+      - "Proof validation working"
+      - "API documented"
+    testing_requirements: "API tests, validation tests"
+    estimated_hours: 8
+    labels: ["feature", "api", "user-facing"]
+
+  - id: "RELAY-020"
+    title: "High Availability Features"
+    description: "Enable multiple instance deployment with coordination"
+    type: "infrastructure"
+    priority: "low"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-09-19"
+    dependencies: ["RELAY-010", "RELAY-014"]
+    subtasks:
+      - id: "RELAY-020-1"
+        description: "Implement leader election for multiple instances"
+        status: "pending"
+        estimated_hours: 4
+      - id: "RELAY-020-2"
+        description: "Add distributed locking for state"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-020-3"
+        description: "Create backup and restore procedures"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-020-4"
+        description: "Implement zero-downtime upgrades"
+        status: "pending"
+        estimated_hours: 3
+      - id: "RELAY-020-5"
+        description: "Add multi-region support"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Multiple instances can run safely"
+      - "No duplicate processing with multiple instances"
+      - "Zero-downtime upgrades functional"
+    testing_requirements: "Multi-instance tests, failover tests"
+    estimated_hours: 14
+    labels: ["infrastructure", "ha", "scalability"]
+
+  # Local Development Support
+  - id: "RELAY-LOCAL-001"
+    title: "Local Development Environment"
+    description: "Docker Compose setup for local testing without ROFL"
+    type: "infrastructure"
+    priority: "high"
+    status: "pending"
+    created: "2025-08-08"
+    due_date: "2025-08-23"
+    dependencies: ["RELAY-001"]
+    subtasks:
+      - id: "RELAY-LOCAL-001-1"
+        description: "Create Docker Compose configuration for relayer"
+        status: "pending"
+        estimated_hours: 2
+      - id: "RELAY-LOCAL-001-2"
+        description: "Configure local Ethereum node connection"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-LOCAL-001-3"
+        description: "Configure local Sapphire connection (http://localhost:8545)"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-LOCAL-001-4"
+        description: "Set up test mnemonic for local signing"
+        status: "pending"
+        estimated_hours: 1
+      - id: "RELAY-LOCAL-001-5"
+        description: "Add contract addresses as environment variables"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Docker Compose starts relayer successfully"
+      - "Connects to local chains"
+      - "Uses test mnemonic for transactions"
+      - "Can process events locally"
+    testing_requirements: "Local integration tests"
+    estimated_hours: 6
+    labels: ["infrastructure", "docker", "local-testing"]
+
+# Summary Statistics
+summary:
+  total_tasks: 21
+  total_estimated_hours: 225  # Adjusted for queue management
+  critical_tasks: 8
+  high_priority_tasks: 8
+  medium_priority_tasks: 4
+  low_priority_tasks: 1
+  by_type:
+    feature: 9
+    infrastructure: 5
+    test: 3
+    performance: 2
+    security: 1
+    monitoring: 1
+    docs: 1
+  by_milestone:
+    M1: 3  # Foundation
+    M2: 6  # Core Components
+    M3: 4  # Integration & Testing
+    M4: 4  # Deployment
+    M5: 3  # Hardening
+    Local: 1  # Local Development
+  
+  notes:
+    - "STATELESS SERVICE - No database needed, uses on-chain state as source of truth"
+    - "PENDING QUEUE - Events wait for header confirmation before processing"
+    - "NO REORG PROTECTION NEEDED - Header oracle handles finality (12 confirmations)"
+    - "FLOW: Monitor Events → Pending Queue → Wait for Header → Build Proof → Submit"
+    - "STARTUP RECOVERY - Rebuilds pending queue from on-chain state"
+    - "Header checking runs every minute for pending events"
+    - "In-memory cache for performance, clears on restart"
+    - "MPT proof building is the most complex component (38 hours)"
+    - "End-to-end latency target: < 30 seconds (after header available)"
+    - "Gas consumption target: ≤ 350,000"
+    - "99.5% uptime requirement"
+    - "Test mnemonic for local: 'test test test test test test test test test test test junk'"

@@ -1,0 +1,626 @@
+# Smart Contracts Implementation Task Plan
+# Generated from: prd-ping.md, design-opus.md
+# Scope: Contracts only
+
+project:
+  name: "ROFL Blockhash Oracle - Smart Contracts"
+  version: "1.0.0"
+  created: "2025-08-06"
+  description: "Cross-chain event verification demo using ROFL and Hashi"
+  
+metadata:
+  total_tasks: 15
+  estimated_hours: 120
+  priority_distribution:
+    critical: 4
+    high: 7
+    medium: 4
+  test_coverage_target: 95
+
+tasks:
+  # Infrastructure Setup
+  - id: "TASK-001"
+    title: "Setup Smart Contract Development Environment"
+    description: "Initialize Hardhat project with TypeScript, configure networks, install dependencies"
+    type: "infrastructure"
+    priority: "critical"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-07"
+    dependencies: []
+    subtasks:
+      - id: "TASK-001-1"
+        description: "Initialize Hardhat with TypeScript"
+        status: "pending"
+        estimated_hours: 1
+      - id: "TASK-001-2"
+        description: "Configure Ethereum Sepolia and Sapphire Testnet"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-001-3"
+        description: "Install Hashi contracts package"
+        status: "pending"
+        estimated_hours: 1
+      - id: "TASK-001-4"
+        description: "Install Oasis Sapphire contracts"
+        status: "pending"
+        estimated_hours: 1
+      - id: "TASK-001-5"
+        description: "Setup testing framework and coverage"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Hardhat compiles successfully"
+      - "Networks configured and accessible"
+      - "All dependencies installed"
+      - "Test suite runs"
+    testing_requirements: "Verify compilation and network connectivity"
+    estimated_hours: 7
+    labels: ["infrastructure", "setup"]
+
+  # Interface Definitions
+  - id: "TASK-002"
+    title: "Define Contract Interfaces"
+    description: "Create all contract interfaces ensuring Hashi compatibility"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-07"
+    dependencies: ["TASK-001"]
+    subtasks:
+      - id: "TASK-002-1"
+        description: "Import IAdapter from Hashi"
+        status: "pending"
+        estimated_hours: 1
+      - id: "TASK-002-2"
+        description: "Define IReporterLite interface"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-002-3"
+        description: "Define events and custom errors"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-002-4"
+        description: "Add NatSpec documentation"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "All interfaces compile"
+      - "Hashi IAdapter properly imported"
+      - "Events match PRD specifications"
+      - "NatSpec complete"
+    testing_requirements: "Interface compilation tests"
+    estimated_hours: 7
+    labels: ["contracts", "interfaces"]
+
+  # Ethereum Contracts
+  - id: "TASK-003"
+    title: "Implement ReporterLite Contract"
+    description: "Simple event emitter for header requests on Ethereum"
+    type: "feature"
+    priority: "high"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-08"
+    dependencies: ["TASK-002"]
+    subtasks:
+      - id: "TASK-003-1"
+        description: "Implement requestHeader function"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-003-2"
+        description: "Add duplicate request prevention"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-003-3"
+        description: "Emit BlockDispatched event"
+        status: "pending"
+        estimated_hours: 1
+      - id: "TASK-003-4"
+        description: "Gas optimization (<1200 gas)"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "requestHeader emits correct event"
+      - "Duplicate requests prevented"
+      - "Gas usage < 1200"
+      - "Event parameters match spec"
+    testing_requirements: "Unit tests for all functions, gas benchmarks"
+    estimated_hours: 8
+    labels: ["contracts", "ethereum", "reporter"]
+
+  - id: "TASK-004"
+    title: "Implement PingEmitter Contract"
+    description: "Contract to emit Ping events and trigger header requests"
+    type: "feature"
+    priority: "high"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-08"
+    dependencies: ["TASK-003"]
+    subtasks:
+      - id: "TASK-004-1"
+        description: "Implement ping() function"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-004-2"
+        description: "Initialize with target adapter and reporter"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-004-3"
+        description: "Emit Ping event with indexed params"
+        status: "pending"
+        estimated_hours: 1
+      - id: "TASK-004-4"
+        description: "Call ReporterLite.requestHeader"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-004-5"
+        description: "Gas optimization (<35000 gas)"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "ping() emits Ping event"
+      - "Calls ReporterLite correctly"
+      - "Gas usage < 35000"
+      - "Constructor validation works"
+    testing_requirements: "Unit tests, integration with ReporterLite"
+    estimated_hours: 9
+    labels: ["contracts", "ethereum", "emitter"]
+
+  # Sapphire Contracts
+  - id: "TASK-005"
+    title: "Implement RoflAdapter Contract"
+    description: "TEE-authenticated header storage implementing IAdapter"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-09"
+    dependencies: ["TASK-002"]
+    subtasks:
+      - id: "TASK-005-1"
+        description: "Implement IAdapter interface"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-005-2"
+        description: "Add ROFL authentication via Subcall"
+        status: "pending"
+        estimated_hours: 4
+      - id: "TASK-005-3"
+        description: "Implement getHash function"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-005-4"
+        description: "Implement storeBlockHeader"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-005-5"
+        description: "Add multi-domain support"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-005-6"
+        description: "Gas optimization (<45000 gas)"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "IAdapter fully implemented"
+      - "ROFL authentication working"
+      - "Multi-domain storage functional"
+      - "Gas usage < 45000"
+      - "Duplicate prevention works"
+    testing_requirements: "Unit tests with ROFL mocks, IAdapter compliance tests"
+    estimated_hours: 16
+    labels: ["contracts", "sapphire", "adapter", "rofl"]
+
+  - id: "TASK-006"
+    title: "Implement PingReceiver Contract"
+    description: "Verify proofs using HashiProver and emit PingReceived"
+    type: "feature"
+    priority: "critical"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-10"
+    dependencies: ["TASK-005"]
+    subtasks:
+      - id: "TASK-006-1"
+        description: "Import and setup HashiProver"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-006-2"
+        description: "Implement verifyAndProcessPing"
+        status: "pending"
+        estimated_hours: 4
+      - id: "TASK-006-3"
+        description: "Add replay protection"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-006-4"
+        description: "Decode Ping event from logs"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-006-5"
+        description: "Emit PingReceived event"
+        status: "pending"
+        estimated_hours: 1
+      - id: "TASK-006-6"
+        description: "Gas optimization (<350000 gas)"
+        status: "pending"
+        estimated_hours: 3
+    acceptance_criteria:
+      - "HashiProver integration working"
+      - "Proof verification successful"
+      - "Replay attacks prevented"
+      - "Event decoding accurate"
+      - "Gas usage < 350000"
+    testing_requirements: "Unit tests with mock proofs, replay attack tests"
+    estimated_hours: 16
+    labels: ["contracts", "sapphire", "receiver", "hashi"]
+
+  # Testing Tasks
+  - id: "TASK-007"
+    title: "Unit Tests for ReporterLite"
+    description: "Comprehensive unit tests for ReporterLite contract"
+    type: "test"
+    priority: "high"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-09"
+    dependencies: ["TASK-003"]
+    subtasks:
+      - id: "TASK-007-1"
+        description: "Test event emission"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-007-2"
+        description: "Test duplicate prevention"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-007-3"
+        description: "Test gas consumption"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - ">95% code coverage"
+      - "All edge cases tested"
+      - "Gas benchmarks documented"
+    testing_requirements: "Hardhat test suite"
+    estimated_hours: 5
+    labels: ["testing", "unit-tests", "ethereum"]
+
+  - id: "TASK-008"
+    title: "Unit Tests for PingEmitter"
+    description: "Comprehensive unit tests for PingEmitter contract"
+    type: "test"
+    priority: "high"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-09"
+    dependencies: ["TASK-004"]
+    subtasks:
+      - id: "TASK-008-1"
+        description: "Test ping function"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-008-2"
+        description: "Test ReporterLite integration"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-008-3"
+        description: "Test constructor validation"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - ">95% code coverage"
+      - "Integration tests pass"
+      - "Gas usage verified"
+    testing_requirements: "Hardhat test suite with mocks"
+    estimated_hours: 5
+    labels: ["testing", "unit-tests", "ethereum"]
+
+  - id: "TASK-009"
+    title: "Unit Tests for RoflAdapter"
+    description: "Comprehensive unit tests for RoflAdapter contract"
+    type: "test"
+    priority: "high"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-10"
+    dependencies: ["TASK-005"]
+    subtasks:
+      - id: "TASK-009-1"
+        description: "Test IAdapter compliance"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-009-2"
+        description: "Test ROFL authentication (mocked)"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-009-3"
+        description: "Test multi-domain support"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-009-4"
+        description: "Test duplicate prevention"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - ">95% code coverage"
+      - "IAdapter interface verified"
+      - "ROFL auth tested with mocks"
+    testing_requirements: "Hardhat test suite with Sapphire mocks"
+    estimated_hours: 8
+    labels: ["testing", "unit-tests", "sapphire"]
+
+  - id: "TASK-010"
+    title: "Unit Tests for PingReceiver"
+    description: "Comprehensive unit tests for PingReceiver contract"
+    type: "test"
+    priority: "high"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-11"
+    dependencies: ["TASK-006"]
+    subtasks:
+      - id: "TASK-010-1"
+        description: "Test HashiProver integration"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-010-2"
+        description: "Test proof verification with mocks"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-010-3"
+        description: "Test replay protection"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-010-4"
+        description: "Test event decoding"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - ">95% code coverage"
+      - "Mock proofs verify correctly"
+      - "Replay attacks prevented"
+    testing_requirements: "Hardhat test suite with HashiProver mocks"
+    estimated_hours: 10
+    labels: ["testing", "unit-tests", "sapphire"]
+
+  - id: "TASK-011"
+    title: "Integration Tests"
+    description: "End-to-end integration tests for complete flow"
+    type: "test"
+    priority: "high"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-11"
+    dependencies: ["TASK-007", "TASK-008", "TASK-009", "TASK-010"]
+    subtasks:
+      - id: "TASK-011-1"
+        description: "Test complete ping flow (mocked)"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-011-2"
+        description: "Test multi-domain scenarios"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-011-3"
+        description: "Test failure scenarios"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-011-4"
+        description: "Test gas consumption end-to-end"
+        status: "pending"
+        estimated_hours: 1
+    acceptance_criteria:
+      - "Complete flow works with mocks"
+      - "All failure paths tested"
+      - "Gas targets met"
+    testing_requirements: "Integration test suite"
+    estimated_hours: 8
+    labels: ["testing", "integration-tests"]
+
+  # Deployment Tasks
+  - id: "TASK-012"
+    title: "Create Deployment Scripts"
+    description: "Hardhat deployment scripts for testnet deployment"
+    type: "infrastructure"
+    priority: "medium"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-12"
+    dependencies: ["TASK-011"]
+    subtasks:
+      - id: "TASK-012-1"
+        description: "Create Sapphire deployment script"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-012-2"
+        description: "Create Ethereum deployment script"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-012-3"
+        description: "Add contract verification"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "Scripts deploy all contracts"
+      - "Addresses saved to artifacts"
+      - "Verification working"
+    testing_requirements: "Test on local fork"
+    estimated_hours: 8
+    labels: ["deployment", "infrastructure"]
+
+  - id: "TASK-013"
+    title: "Testnet Deployment"
+    description: "Deploy all contracts to Sepolia and Sapphire testnet"
+    type: "infrastructure"
+    priority: "medium"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-12"
+    dependencies: ["TASK-012"]
+    subtasks:
+      - id: "TASK-013-1"
+        description: "Deploy to Sapphire testnet"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-013-2"
+        description: "Deploy to Ethereum Sepolia"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-013-3"
+        description: "Verify contracts on explorers"
+        status: "pending"
+        estimated_hours: 1
+      - id: "TASK-013-4"
+        description: "Test basic functionality"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "All contracts deployed"
+      - "Explorers show verified code"
+      - "Basic ping test works"
+    testing_requirements: "Manual testnet verification"
+    estimated_hours: 7
+    labels: ["deployment", "testnet"]
+
+  # Documentation Tasks
+  - id: "TASK-014"
+    title: "Generate Contract Documentation"
+    description: "Create comprehensive documentation for all contracts"
+    type: "docs"
+    priority: "medium"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-13"
+    dependencies: ["TASK-013"]
+    subtasks:
+      - id: "TASK-014-1"
+        description: "Generate NatSpec documentation"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-014-2"
+        description: "Create deployment guide"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-014-3"
+        description: "Document gas costs"
+        status: "pending"
+        estimated_hours: 1
+      - id: "TASK-014-4"
+        description: "Create integration guide"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "All functions documented"
+      - "Deployment steps clear"
+      - "Gas costs documented"
+    testing_requirements: "Documentation review"
+    estimated_hours: 7
+    labels: ["documentation"]
+
+  - id: "TASK-015"
+    title: "Security Review"
+    description: "Internal security review of all contracts"
+    type: "security"
+    priority: "medium"
+    status: "pending"
+    assignee: "smart-contract-dev"
+    created: "2025-08-06"
+    due_date: "2025-08-13"
+    dependencies: ["TASK-011"]
+    subtasks:
+      - id: "TASK-015-1"
+        description: "Review for common vulnerabilities"
+        status: "pending"
+        estimated_hours: 3
+      - id: "TASK-015-2"
+        description: "Check access controls"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-015-3"
+        description: "Verify replay protection"
+        status: "pending"
+        estimated_hours: 2
+      - id: "TASK-015-4"
+        description: "Run static analysis tools"
+        status: "pending"
+        estimated_hours: 2
+    acceptance_criteria:
+      - "No critical vulnerabilities"
+      - "Access controls verified"
+      - "Static analysis clean"
+    testing_requirements: "Slither, Mythril analysis"
+    estimated_hours: 9
+    labels: ["security", "audit"]
+
+milestones:
+  - id: "M1"
+    name: "Environment Ready"
+    tasks: ["TASK-001", "TASK-002"]
+    target_date: "2025-08-07"
+    
+  - id: "M2"
+    name: "Ethereum Contracts Complete"
+    tasks: ["TASK-003", "TASK-004", "TASK-007", "TASK-008"]
+    target_date: "2025-08-09"
+    
+  - id: "M3"
+    name: "Sapphire Contracts Complete"
+    tasks: ["TASK-005", "TASK-006", "TASK-009", "TASK-010"]
+    target_date: "2025-08-10"
+    
+  - id: "M4"
+    name: "Testing Complete"
+    tasks: ["TASK-011", "TASK-015"]
+    target_date: "2025-08-11"
+    
+  - id: "M5"
+    name: "Deployment Ready"
+    tasks: ["TASK-012", "TASK-013", "TASK-014"]
+    target_date: "2025-08-13"
+
+dependencies_graph:
+  critical_path:
+    - "TASK-001"
+    - "TASK-002"
+    - "TASK-005"
+    - "TASK-006"
+    - "TASK-010"
+    - "TASK-011"
+    - "TASK-012"
+    - "TASK-013"
+
+quality_gates:
+  - name: "Unit Test Coverage"
+    threshold: 95
+    measurement: "percent"
+    
+  - name: "Gas Targets"
+    thresholds:
+      ping: 35000
+      requestHeader: 1200
+      storeBlockHeader: 45000
+      verifyAndProcessPing: 350000
+    
+  - name: "Security Checks"
+    requirements:
+      - "No high/critical vulnerabilities"
+      - "Access controls verified"
+      - "Replay protection tested"
