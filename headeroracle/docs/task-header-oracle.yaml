@@ -41,30 +41,31 @@ tasks:
     description: "Set up the base Python service with configuration management and health checks"
     type: "infrastructure"
     priority: "critical"
-    status: "pending"
+    status: "completed"
     created: "2025-08-08"
+    completed: "2025-08-08"
     due_date: "2025-08-15"
     dependencies: []
     subtasks:
       - id: "HO-CORE-001-1"
-        description: "Set up Python 3.13+ project with venv virtual environment and pip"
-        status: "pending"
+        description: "Set up Python 3.13+ project with Poetry for dependency management"
+        status: "completed"
         estimated_hours: 2
       - id: "HO-CORE-001-2"
         description: "Implement configuration management (env vars, config files)"
-        status: "pending"
+        status: "completed"
         estimated_hours: 2
       - id: "HO-CORE-001-3"
         description: "Create main service entry point with graceful shutdown"
-        status: "pending"
+        status: "completed"
         estimated_hours: 2
       - id: "HO-CORE-001-4"
         description: "Implement health check endpoint"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
       - id: "HO-CORE-001-5"
         description: "Add structured logging framework"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
     acceptance_criteria:
       - "Service starts and stops gracefully"
