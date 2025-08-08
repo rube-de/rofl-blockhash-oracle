@@ -1,10 +1,13 @@
 """Main orchestrator for the ROFL Relayer Service."""
 
 import asyncio
+from typing import Optional
 
 import structlog
 
 from rofl_relayer.config.settings import Settings
+from rofl_relayer.connections.web3_manager import Web3ConnectionManager, create_default_manager
+from rofl_relayer.onchain.state_reader import PingReceiverReader, create_ping_receiver_reader, get_ping_receiver_abi
 
 logger = structlog.get_logger(__name__)
 
@@ -23,9 +26,13 @@ class RelayerOrchestrator:
         self.running = False
         self.tasks: list[asyncio.Task] = []
 
+        # Web3 connection manager
+        self.web3_manager: Optional[Web3ConnectionManager] = None
+        
         # Components will be initialized in initialize()
         self.event_monitor = None
-        self.state_reader = None
+        self.state_reader_eth: Optional[PingReceiverReader] = None
+        self.state_reader_sapphire: Optional[PingReceiverReader] = None
         self.proof_builder = None
         self.tx_submitter = None
         self.cache_manager = None
@@ -43,12 +50,60 @@ class RelayerOrchestrator:
         # Validate configuration
         self.settings.validate_config()
 
-        # TODO: Initialize components (will be implemented in subsequent tasks)
-        # self.event_monitor = EventMonitor(self.settings)
-        # self.state_reader = StateReader(self.settings)
+        # Initialize Web3 connection manager
+        logger.info("Setting up Web3 connections")
+        self.web3_manager = await create_default_manager()
+        
+        # Add custom RPC endpoints from settings
+        for i, rpc_url in enumerate(self.settings.ethereum.rpc_urls):
+            self.web3_manager.add_endpoint(
+                "ethereum",
+                rpc_url,
+                priority=i + 1  # Priority based on order in config
+            )
+            logger.info(f"Added Ethereum RPC endpoint: {rpc_url}")
+        
+        for i, rpc_url in enumerate(self.settings.sapphire.rpc_urls):
+            self.web3_manager.add_endpoint(
+                "sapphire",
+                rpc_url,
+                priority=i + 1
+            )
+            logger.info(f"Added Sapphire RPC endpoint: {rpc_url}")
+        
+        # Get Web3 instances
+        web3_eth = self.web3_manager.get_connection("ethereum")
+        web3_sapphire = self.web3_manager.get_connection("sapphire")
+        
+        # Initialize state readers
+        logger.info("Initializing state readers")
+        
+        # Ethereum state reader (for monitoring Ping events from PingSender)
+        if self.settings.contracts.ping_sender:
+            self.state_reader_eth = await create_ping_receiver_reader(
+                web3=web3_eth,
+                contract_address=self.settings.contracts.ping_sender,
+                contract_abi=get_ping_receiver_abi()  # Will need PingSender ABI later
+            )
+            logger.info(f"Initialized Ethereum state reader for PingSender at {self.settings.contracts.ping_sender}")
+        
+        # Sapphire state reader (for checking processed state on PingReceiver)
+        if self.settings.contracts.ping_receiver:
+            self.state_reader_sapphire = await create_ping_receiver_reader(
+                web3=web3_sapphire,
+                contract_address=self.settings.contracts.ping_receiver,
+                contract_abi=get_ping_receiver_abi()
+            )
+            logger.info(f"Initialized Sapphire state reader for PingReceiver at {self.settings.contracts.ping_receiver}")
+
+        # TODO: Initialize remaining components (will be implemented in subsequent tasks)
+        # self.event_monitor = EventMonitor(self.settings, web3_eth, self.state_reader_eth)
         # self.proof_builder = ProofBuilder(self.settings)
-        # self.tx_submitter = TransactionSubmitter(self.settings)
+        # self.tx_submitter = TransactionSubmitter(self.settings, web3_sapphire)
         # self.cache_manager = CacheManager(self.settings)
+
+        # Start health monitoring for Web3 connections
+        asyncio.create_task(self.web3_manager.start_health_monitoring())
 
         # Perform startup recovery
         await self._startup_recovery()
@@ -190,6 +245,8 @@ class RelayerOrchestrator:
         await asyncio.gather(*self.tasks, return_exceptions=True)
 
         # Cleanup components
-        # TODO: Cleanup component resources
+        if self.web3_manager:
+            await self.web3_manager.close()
+            logger.info("Web3 connections closed")
 
         logger.info("Orchestrator shutdown complete")

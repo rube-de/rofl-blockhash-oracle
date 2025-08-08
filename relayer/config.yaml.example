@@ -6,8 +6,8 @@ environment: development
 # Ethereum chain configuration
 ethereum:
   rpc_urls:
-    - https://eth-sepolia.g.alchemy.com/v2/YOUR_API_KEY
-    - https://sepolia.infura.io/v3/YOUR_API_KEY
+    - https://rpc.sepolia.org  # Public RPC (fallback)
+    # Add private RPCs via ETHEREUM__RPC_URLS env var for better performance
   chain_id: 11155111  # Sepolia
   confirmations: 12
   max_retries: 3
@@ -17,7 +17,7 @@ ethereum:
 # Sapphire chain configuration  
 sapphire:
   rpc_urls:
-    - https://testnet.sapphire.oasis.io
+    - https://testnet.sapphire.oasis.io  # Public Oasis RPC
     - wss://testnet.sapphire.oasis.io/ws
   chain_id: 23295  # Sapphire Testnet
   confirmations: 1
@@ -25,18 +25,18 @@ sapphire:
   retry_delay: 1.0
   timeout: 30.0
 
-# Contract addresses
+# Contract addresses - Update when contracts are deployed
 contracts:
-  ping_sender: "0x0000000000000000000000000000000000000000"  # Update with deployed address
-  ping_receiver: "0x0000000000000000000000000000000000000000"  # Update with deployed address
-  rofl_adapter: "0x0000000000000000000000000000000000000000"  # Update with deployed address
-  hashi_prover: "0x0000000000000000000000000000000000000000"  # Update with deployed address
+  ping_sender: "0x0000000000000000000000000000000000000000"  # PingSender on Ethereum
+  ping_receiver: "0x0000000000000000000000000000000000000000"  # PingReceiver on Sapphire
+  rofl_adapter: "0x0000000000000000000000000000000000000000"  # RoflAdapter on Sapphire
+  hashi_prover: "0x0000000000000000000000000000000000000000"  # HashiProver on Sapphire
 
 # Relayer configuration
 relayer:
-  # Use either private_key or mnemonic (not both)
-  # private_key: "0x..."  # Without 0x prefix for security
-  mnemonic: "test test test test test test test test test test test junk"  # For local testing only
+  # SENSITIVE - Set via environment variables:
+  # RELAYER__PRIVATE_KEY="0x..." or
+  # RELAYER__MNEMONIC="word1 word2 ..."
   account_index: 0
   
   # Queue settings

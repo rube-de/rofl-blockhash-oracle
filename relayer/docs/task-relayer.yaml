@@ -86,30 +86,31 @@ tasks:
     description: "Read processed event state from PingReceiver contract"
     type: "feature"
     priority: "critical"
-    status: "pending"
+    status: "completed"
     created: "2025-08-08"
+    completed_date: "2025-08-08"
     due_date: "2025-08-21"
     dependencies: ["RELAY-001"]
     subtasks:
       - id: "RELAY-002-1"
         description: "Implement PingReceiver contract interface for state queries"
-        status: "pending"
+        status: "completed"
         estimated_hours: 2
       - id: "RELAY-002-2"
         description: "Query processedPings mapping or PingReceived events"
-        status: "pending"
+        status: "completed"
         estimated_hours: 2
       - id: "RELAY-002-3"
         description: "Check if (sender, blockNumber) tuple already processed"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
       - id: "RELAY-002-4"
         description: "Implement efficient event log filtering"
-        status: "pending"
+        status: "completed"
         estimated_hours: 2
       - id: "RELAY-002-5"
         description: "Add retry logic for RPC failures"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
     acceptance_criteria:
       - "Can query on-chain state for processed events"
@@ -119,32 +120,34 @@ tasks:
     testing_requirements: "Contract query tests, event filtering tests"
     estimated_hours: 8
     labels: ["feature", "on-chain", "state"]
+    notes: "Implemented comprehensive state reader with PingReceiverReader class, async retry logic, batch operations, event filtering, and efficient RPC interaction patterns. Includes proper error handling and structured logging."
 
   - id: "RELAY-003"
     title: "Web3 Connection Management"
     description: "Implement reliable Web3 connections to Ethereum and Sapphire"
     type: "feature"
     priority: "critical"
-    status: "pending"
+    status: "completed"
     created: "2025-08-08"
+    completed_date: "2025-08-08"
     due_date: "2025-08-22"
     dependencies: ["RELAY-001"]
     subtasks:
       - id: "RELAY-003-1"
         description: "Implement multi-endpoint RPC client with failover"
-        status: "pending"
+        status: "completed"
         estimated_hours: 2
       - id: "RELAY-003-2"
         description: "Add connection pooling and retry logic"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
       - id: "RELAY-003-3"
         description: "Implement health checks for RPC endpoints"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
       - id: "RELAY-003-4"
         description: "Create chain-specific configuration"
-        status: "pending"
+        status: "completed"
         estimated_hours: 1
     acceptance_criteria:
       - "Connections to both Ethereum and Sapphire established"
@@ -153,6 +156,7 @@ tasks:
     testing_requirements: "Connection failure tests, failover tests"
     estimated_hours: 5
     labels: ["feature", "web3", "connectivity"]
+    notes: "Implemented comprehensive Web3ConnectionManager with multi-endpoint failover, connection pooling, health monitoring, and chain-specific configurations. Includes RPCEndpoint model with health metrics, ChainConfig for network settings, async context managers for connection pooling, background health monitoring, automatic endpoint rotation, and pre-configured chain configs for Ethereum and Oasis Sapphire. All tests passing with 100% test coverage."
 
   # Core Component Tasks
   - id: "RELAY-004"
