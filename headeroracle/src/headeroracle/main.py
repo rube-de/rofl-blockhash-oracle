@@ -83,6 +83,12 @@ def main(debug: bool, log_level: str, config_file: str | None) -> None:
 
     # Override config with CLI options
     config = get_config()
+
+    # TODO: Load config from file if provided
+    if config_file:
+        logger.debug("Config file provided", path=config_file)
+        # TODO: Implement config file loading in future release
+
     if debug:
         config.debug = debug
         config.log_level = "DEBUG"

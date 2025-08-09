@@ -37,7 +37,7 @@ class TestCircuitBreaker:
             raise ValueError("Failure")
 
         # Fail up to threshold
-        for i in range(3):
+        for _i in range(3):
             with pytest.raises(ValueError):
                 await breaker.call(failing_func)
 
@@ -68,7 +68,7 @@ class TestCircuitBreaker:
             return "success"
 
         # Open the circuit
-        for i in range(2):
+        for _i in range(2):
             with pytest.raises(ValueError):
                 await breaker.call(eventual_success)
 
@@ -146,7 +146,7 @@ class TestCircuitBreaker:
         for i in range(6):
             try:
                 # Use await with async lambda
-                await breaker.call(lambda: sometimes_fails(i % 2 == 0))
+                await breaker.call(lambda i=i: sometimes_fails(i % 2 == 0))
             except (ValueError, CircuitOpenError):
                 pass
 

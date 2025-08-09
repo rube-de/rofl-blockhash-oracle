@@ -104,33 +104,50 @@ class CircuitBreaker:
 
         # Handle based on current state
         if self._state == CircuitState.OPEN:
-            self.metrics.record_rejection()
-
-            if fallback:
-                logger.debug("Circuit open, using fallback", circuit=self.name)
-                if asyncio.iscoroutinefunction(fallback):
-                    return await fallback()
-                return fallback()
-
-            raise CircuitOpenError(f"Circuit breaker '{self.name}' is OPEN")
+            return await self._handle_open_state(fallback)
 
         if self._state == CircuitState.HALF_OPEN:
-            async with self._state_lock:
-                if self._half_open_calls >= self.half_open_max_calls:
-                    self.metrics.record_rejection()
-
-                    if fallback:
-                        if asyncio.iscoroutinefunction(fallback):
-                            return await fallback()
-                        return fallback()
-
-                    raise CircuitHalfOpenError(
-                        f"Circuit breaker '{self.name}' is HALF_OPEN and at max calls"
-                    )
-
-                self._half_open_calls += 1
+            result = await self._handle_half_open_state(fallback)
+            if result is not None:
+                return result
 
         # Execute the function
+        return await self._execute_function(func)
+
+    async def _handle_open_state(self, fallback: Callable[[], T] | None) -> T:
+        """Handle circuit open state."""
+        self.metrics.record_rejection()
+
+        if fallback:
+            logger.debug("Circuit open, using fallback", circuit=self.name)
+            return await self._execute_fallback(fallback)
+
+        raise CircuitOpenError(f"Circuit breaker '{self.name}' is OPEN")
+
+    async def _handle_half_open_state(self, fallback: Callable[[], T] | None) -> T | None:
+        """Handle circuit half-open state."""
+        async with self._state_lock:
+            if self._half_open_calls >= self.half_open_max_calls:
+                self.metrics.record_rejection()
+
+                if fallback:
+                    return await self._execute_fallback(fallback)
+
+                raise CircuitHalfOpenError(
+                    f"Circuit breaker '{self.name}' is HALF_OPEN and at max calls"
+                )
+
+            self._half_open_calls += 1
+        return None
+
+    async def _execute_fallback(self, fallback: Callable[[], T]) -> T:
+        """Execute fallback function."""
+        if asyncio.iscoroutinefunction(fallback):
+            return await fallback()
+        return fallback()
+
+    async def _execute_function(self, func: Callable[[], T]) -> T:
+        """Execute the main function with monitoring."""
         start_time = time.time()
 
         try:

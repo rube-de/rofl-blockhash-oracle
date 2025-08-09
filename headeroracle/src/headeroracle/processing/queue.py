@@ -155,18 +155,18 @@ class EventQueue:
 
             return event
 
-    async def dequeue(self, timeout: float | None = None) -> QueuedEvent | None:
+    async def dequeue(self, wait_timeout: float | None = None) -> QueuedEvent | None:
         """Get next event from queue (FIFO order).
 
         Args:
-            timeout: Optional timeout in seconds
+            wait_timeout: Optional timeout in seconds
 
         Returns:
             Next event or None if timeout
         """
         try:
-            if timeout is not None:
-                event = await asyncio.wait_for(self._queue.get(), timeout=timeout)
+            if wait_timeout is not None:
+                event = await asyncio.wait_for(self._queue.get(), timeout=wait_timeout)
             else:
                 event = await self._queue.get()
 
@@ -208,7 +208,7 @@ class EventQueue:
         payload: dict[str, Any],
         event_id: str | None = None,
         metadata: dict[str, Any] | None = None,
-        timeout: float | None = None,
+        wait_timeout: float | None = None,
     ) -> QueuedEvent:
         """Add event to queue with backpressure handling.
 
@@ -220,7 +220,7 @@ class EventQueue:
             payload: Event payload
             event_id: Optional event ID for deduplication
             metadata: Optional event metadata
-            timeout: Optional timeout for backpressure
+            wait_timeout: Optional timeout for backpressure
 
         Returns:
             Queued event
@@ -255,8 +255,8 @@ class EventQueue:
             )
 
             # Add to queue with backpressure handling
-            if timeout is not None:
-                await asyncio.wait_for(self._queue.put(event), timeout=timeout)
+            if wait_timeout is not None:
+                await asyncio.wait_for(self._queue.put(event), timeout=wait_timeout)
             else:
                 await self._queue.put(event)  # Block until space available
 

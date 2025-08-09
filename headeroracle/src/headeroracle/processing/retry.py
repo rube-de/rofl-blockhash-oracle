@@ -61,7 +61,7 @@ class ExponentialBackoff:
         # Add jitter if enabled
         if self.jitter:
             # Add random jitter between 0.5x and 1.5x the delay
-            delay = delay * (0.5 + random.random())
+            delay = delay * (0.5 + random.random())  # noqa: S311
 
         return delay
 
@@ -96,7 +96,9 @@ class RetryContext:
     delays: list[float]
 
 
-async def retry_with_policy(
+async def retry_with_policy[
+    T
+](
     func: Callable[[], T],
     policy: ExponentialBackoff,
     on_retry: Callable[[RetryContext], None] | None = None,

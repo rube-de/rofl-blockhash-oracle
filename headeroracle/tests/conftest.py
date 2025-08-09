@@ -7,6 +7,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
+from headeroracle.core.config import ServiceConfig
+
 # Add src to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
@@ -22,8 +24,6 @@ def event_loop():
 @pytest.fixture
 def mock_config():
     """Mock service configuration."""
-    from headeroracle.core.config import ServiceConfig
-
     config = ServiceConfig()
     config.debug = True
     config.log_level = "DEBUG"
