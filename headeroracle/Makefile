@@ -18,32 +18,32 @@ help:
 
 # Install dependencies
 install:
-	poetry install --no-dev
+	uv sync --no-dev
 
 dev:
-	poetry install
+	uv sync --all-extras
 
 # Testing
 test:
-	poetry run pytest tests/
+	uv run pytest tests/
 
 test-unit:
-	poetry run pytest tests/unit/
+	uv run pytest tests/unit/
 
 test-int:
-	poetry run pytest tests/integration/
+	uv run pytest tests/integration/
 
 test-cov:
-	poetry run pytest --cov=headeroracle --cov-report=html --cov-report=term tests/
+	uv run pytest --cov=headeroracle --cov-report=html --cov-report=term tests/
 
 # Code quality
 lint:
-	poetry run flake8 src/
-	poetry run mypy src/
+	uv run flake8 src/
+	uv run mypy src/
 
 format:
-	poetry run black src/ tests/
-	poetry run isort src/ tests/
+	uv run black src/ tests/
+	uv run isort src/ tests/
 
 # Clean up
 clean:
@@ -58,10 +58,10 @@ clean:
 
 # Run service
 run:
-	poetry run header-oracle
+	uv run header-oracle
 
 run-debug:
-	poetry run header-oracle --debug
+	uv run header-oracle --debug
 
 # Docker commands
 docker-build:
@@ -72,17 +72,18 @@ docker-run:
 
 # Development helpers
 shell:
-	poetry shell
+	@echo "Activating virtual environment. Run 'deactivate' to exit."
+	@bash -c "source .venv/bin/activate && exec bash"
 
 update:
-	poetry update
+	uv sync --upgrade
 
 lock:
-	poetry lock
+	uv lock
 
 # Pre-commit hooks
 pre-commit:
-	poetry run pre-commit run --all-files
+	uv run pre-commit run --all-files
 
 install-hooks:
-	poetry run pre-commit install
+	uv run pre-commit install
