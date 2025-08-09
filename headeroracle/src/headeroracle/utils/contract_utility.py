@@ -23,13 +23,11 @@ class ContractUtility:
             "sapphire-testnet": "https://testnet.sapphire.oasis.io",
             "sapphire-localnet": "http://localhost:8545",
         }
-        self.network = (
-            networks[network_name] if network_name in networks else network_name
-        )
+        self.network = networks.get(network_name, network_name)
         self.w3 = self.setup_web3_middleware(secret)
 
     def setup_web3_middleware(self, secret: str) -> Web3:
-        if not all([secret, ]):
+        if not all([secret ]):
             raise Warning(
                 "Missing required environment variables. Please set PRIVATE_KEY."
             )
@@ -43,11 +41,10 @@ class ContractUtility:
         w3 = Web3(provider)
         w3.middleware_onion.add(construct_sign_and_send_raw_middleware(account))
         w3 = sapphire.wrap(w3, account)
-        # w3.eth.set_gas_price_strategy(rpc_gas_price_strategy)
         w3.eth.default_account = account.address
         return w3
 
-    def get_contract(contract_name: str) -> (str, str):
+    def get_contract(self, contract_name: str) -> tuple[str, str]:
         """Fetches ABI of the given contract from the contracts folder"""
         output_path = (
             Path(__file__).parent.parent.parent
@@ -57,7 +54,7 @@ class ContractUtility:
             / f"{contract_name}.json"
         ).resolve()
         contract_data = ""
-        with open(output_path) as file:
+        with output_path.open() as file:
             contract_data = json.load(file)
 
         abi, bytecode = contract_data["abi"], contract_data["bytecode"]["object"]

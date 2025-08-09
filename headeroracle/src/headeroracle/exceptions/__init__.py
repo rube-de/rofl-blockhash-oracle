@@ -2,20 +2,20 @@
 
 from .errors import (
     ConfigurationError,
-    ConnectionError,
     EventProcessingError,
     FatalError,
     HeaderOracleError,
+    NetworkConnectionError,
     RetryableError,
     TransactionError,
 )
 
 __all__ = [
     "ConfigurationError",
-    "ConnectionError",
     "EventProcessingError",
     "FatalError",
     "HeaderOracleError",
+    "NetworkConnectionError",
     "RetryableError",
     "TransactionError",
 ]

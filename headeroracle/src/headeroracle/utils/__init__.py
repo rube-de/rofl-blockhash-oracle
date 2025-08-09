@@ -1,7 +1,7 @@
 """Utility modules for Header Oracle service."""
 
-from .ContractUtility import ContractUtility
-from .RoflUtility import RoflUtility
+from .contract_utility import ContractUtility
+from .rofl_utility import RoflUtility
 
 __all__ = [
     "ContractUtility",

@@ -11,7 +11,7 @@ class ConfigurationError(HeaderOracleError):
 
 
 
-class ConnectionError(HeaderOracleError):
+class NetworkConnectionError(HeaderOracleError):
     """Network connection errors."""
 
 
@@ -34,7 +34,7 @@ class TransactionError(HeaderOracleError):
 class RetryableError(HeaderOracleError):
     """Errors that can be retried."""
 
-    def __init__(self, message: str, retry_after: float = None):
+    def __init__(self, message: str, retry_after: float | None = None):
         super().__init__(message)
         self.retry_after = retry_after
 

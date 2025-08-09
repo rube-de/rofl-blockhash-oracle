@@ -8,8 +8,8 @@ from enum import Enum
 from typing import Any
 from uuid import UUID, uuid4
 
-from ..core.logging import get_logger
-from ..exceptions.errors import QueueFullError
+from headeroracle.core.logging import get_logger
+from headeroracle.exceptions.errors import QueueFullError
 
 logger = get_logger(__name__)
 
@@ -141,8 +141,8 @@ class EventQueue:
             # Add to queue
             try:
                 self._queue.put_nowait(event)
-            except asyncio.QueueFull:
-                raise QueueFullError("Queue is full")
+            except asyncio.QueueFull as e:
+                raise QueueFullError("Queue is full") from e
 
             self._total_enqueued += 1
 

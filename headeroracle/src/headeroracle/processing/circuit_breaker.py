@@ -5,8 +5,9 @@ import time
 from collections.abc import Callable
 from typing import Any, TypeVar
 
-from ..core.logging import get_logger
-from ..exceptions.errors import CircuitHalfOpenError, CircuitOpenError
+from headeroracle.core.logging import get_logger
+from headeroracle.exceptions.errors import CircuitHalfOpenError, CircuitOpenError
+
 from .circuit_breaker_metrics import CircuitBreakerMetrics, CircuitState
 
 logger = get_logger(__name__)
@@ -352,13 +353,13 @@ class CircuitBreaker:
             self._success_count = 0
             self._half_open_calls = 0
             self._last_failure_time = None
-            
+
             logger.info(
                 "Circuit breaker manually reset",
                 circuit=self.name
             )
-    
-    def get_metrics(self) -> Dict[str, Any]:
+
+    def get_metrics(self) -> dict[str, Any]:
         """Get circuit breaker metrics.
 
         Returns:

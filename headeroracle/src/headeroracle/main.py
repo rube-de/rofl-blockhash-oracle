@@ -60,7 +60,7 @@ async def run_service() -> None:
         await asyncio.gather(service.start(), shutdown_handler.wait_for_shutdown())
 
     except Exception as e:
-        logger.error("Service failed", error=str(e), exc_info=True)
+        logger.exception("Service failed", error=str(e))
         raise
 
     finally:
@@ -108,7 +108,7 @@ def main(debug: bool, log_level: str, config_file: str | None) -> None:
     except KeyboardInterrupt:
         logger.info("Service interrupted by user")
     except Exception as e:
-        logger.error("Service failed to start", error=str(e), exc_info=True)
+        logger.exception("Service failed to start", error=str(e))
         sys.exit(1)
 
 

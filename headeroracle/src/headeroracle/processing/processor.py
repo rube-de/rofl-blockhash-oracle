@@ -5,8 +5,9 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from typing import Any
 
-from ..core.logging import get_logger
-from ..exceptions.errors import ProcessingError, RetryableError
+from headeroracle.core.logging import get_logger
+from headeroracle.exceptions.errors import ProcessingError, RetryableError
+
 from .circuit_breaker import CircuitBreaker
 from .queue import EventQueue, QueuedEvent
 from .retry import ExponentialBackoff, RetryContext, retry_with_policy

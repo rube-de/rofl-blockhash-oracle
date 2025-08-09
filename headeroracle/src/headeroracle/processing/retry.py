@@ -7,8 +7,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TypeVar
 
-from ..core.logging import get_logger
-from ..exceptions.errors import MaxRetriesExceededError, RetryableError
+from headeroracle.core.logging import get_logger
+from headeroracle.exceptions.errors import MaxRetriesExceededError, RetryableError
 
 logger = get_logger(__name__)
 

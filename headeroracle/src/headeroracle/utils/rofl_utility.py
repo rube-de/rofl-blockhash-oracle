@@ -8,9 +8,9 @@ class RoflUtility:
     def __init__(self, url: str = ""):
         self.url = url
 
-    def fetch_key(self, id: str) -> str:
+    def fetch_key(self, key_id: str) -> str:
         payload = {
-            "key_id": id,
+            "key_id": key_id,
             "kind": "secp256k1"
         }
 
