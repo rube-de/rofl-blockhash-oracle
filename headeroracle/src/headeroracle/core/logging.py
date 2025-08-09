@@ -3,7 +3,7 @@
 import logging
 import logging.config
 import sys
-from typing import Any, Dict
+from typing import Any
 
 import structlog
 from structlog.types import Processor
@@ -11,7 +11,9 @@ from structlog.types import Processor
 from .config import ServiceConfig
 
 
-def add_app_context(logger: Any, method_name: str, event_dict: Dict[str, Any]) -> Dict[str, Any]:
+def add_app_context(
+    logger: Any, method_name: str, event_dict: dict[str, Any]
+) -> dict[str, Any]:
     """Add application context to log events."""
     event_dict["service"] = "header-oracle"
     event_dict["version"] = "1.0.0"
@@ -20,22 +22,22 @@ def add_app_context(logger: Any, method_name: str, event_dict: Dict[str, Any]) -
 
 def setup_logging(config: ServiceConfig) -> None:
     """Set up structured logging with the given configuration."""
-    
+
     # Determine log level
     log_level = getattr(logging, config.log_level.upper(), logging.INFO)
-    
+
     # Configure standard library logging
     logging.basicConfig(
         format="%(message)s",
         stream=sys.stdout,
         level=log_level,
     )
-    
+
     # Silence noisy loggers
     logging.getLogger("urllib3").setLevel(logging.WARNING)
     logging.getLogger("aiohttp").setLevel(logging.WARNING)
     logging.getLogger("web3").setLevel(logging.WARNING)
-    
+
     # Build processor chain
     processors: list[Processor] = [
         structlog.contextvars.merge_contextvars,
@@ -45,19 +47,23 @@ def setup_logging(config: ServiceConfig) -> None:
         structlog.processors.TimeStamper(fmt="ISO", utc=True),
         structlog.processors.StackInfoRenderer(),
     ]
-    
+
     if config.debug:
         # Development logging: human-readable
-        processors.extend([
-            structlog.dev.ConsoleRenderer(colors=True),
-        ])
+        processors.extend(
+            [
+                structlog.dev.ConsoleRenderer(colors=True),
+            ]
+        )
     else:
         # Production logging: JSON format
-        processors.extend([
-            structlog.processors.dict_tracebacks,
-            structlog.processors.JSONRenderer(),
-        ])
-    
+        processors.extend(
+            [
+                structlog.processors.dict_tracebacks,
+                structlog.processors.JSONRenderer(),
+            ]
+        )
+
     # Configure structlog
     structlog.configure(
         processors=processors,

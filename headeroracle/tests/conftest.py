@@ -1,10 +1,11 @@
 """Pytest configuration and fixtures."""
 
 import asyncio
-import pytest
-from unittest.mock import Mock, AsyncMock
 import sys
 from pathlib import Path
+from unittest.mock import AsyncMock
+
+import pytest
 
 # Add src to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -22,7 +23,7 @@ def event_loop():
 def mock_config():
     """Mock service configuration."""
     from headeroracle.core.config import ServiceConfig
-    
+
     config = ServiceConfig()
     config.debug = True
     config.log_level = "DEBUG"
@@ -55,7 +56,7 @@ def sample_block_event():
         "blockHash": "0xabc123...",
         "transactionHash": "0xdef456...",
         "logIndex": 0,
-        "removed": False
+        "removed": False,
     }
 
 
@@ -69,5 +70,5 @@ def sample_block_header():
         "timestamp": 1700000000,
         "receiptsRoot": "0x111222...",
         "transactionsRoot": "0x333444...",
-        "stateRoot": "0x555666..."
+        "stateRoot": "0x555666...",
     }

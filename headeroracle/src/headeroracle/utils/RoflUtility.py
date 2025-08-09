@@ -5,7 +5,7 @@ from web3.types import TxParams
 class RoflUtility:
     ROFL_SOCKET_PATH = "/run/rofl-appd.sock"
 
-    def __init__(self, url: str = ''):
+    def __init__(self, url: str = ""):
         self.url = url
 
     def fetch_key(self, id: str) -> str:
@@ -15,9 +15,9 @@ class RoflUtility:
         }
 
         url = self.url if self.url else "http://localhost"
-        path = '/rofl/v1/keys/generate'
+        path = "/rofl/v1/keys/generate"
 
-        print(f"Fetching oracle key from {url+path}")
+        print(f"Fetching oracle key from {url + path}")
 
         if not self.url:
             transport = httpx.HTTPTransport(uds=self.ROFL_SOCKET_PATH)
@@ -40,9 +40,9 @@ class RoflUtility:
         }
 
         url = self.url if self.url else "http://localhost"
-        path = '/rofl/v1/tx/sign-submit'
+        path = "/rofl/v1/tx/sign-submit"
 
-        print(f"Submitting {payload} to {url+path}")
+        print(f"Submitting {payload} to {url + path}")
 
         if not self.url:
             transport = httpx.HTTPTransport(uds=self.ROFL_SOCKET_PATH)
