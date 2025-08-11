@@ -27,7 +27,7 @@ class ContractUtility:
         self.w3 = self.setup_web3_middleware(secret)
 
     def setup_web3_middleware(self, secret: str) -> Web3:
-        if not all([secret ]):
+        if not all([secret]):
             raise Warning(
                 "Missing required environment variables. Please set PRIVATE_KEY."
             )

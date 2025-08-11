@@ -166,12 +166,7 @@ class HealthChecker:
         # Test the first RPC URL
         rpc_url = self.config.ethereum.rpc_urls[0]
 
-        payload = {
-            "jsonrpc": "2.0",
-            "method": "eth_chainId",
-            "params": [],
-            "id": 1
-        }
+        payload = {"jsonrpc": "2.0", "method": "eth_chainId", "params": [], "id": 1}
 
         try:
             async with self.http_session.post(rpc_url, json=payload) as response:
@@ -188,16 +183,13 @@ class HealthChecker:
             return False
 
         # Use local URL if in local mode
-        rpc_url = (self.config.rofl.local_sapphire_url
-                  if self.config.rofl.mode == "local"
-                  else self.config.sapphire.rpc_url)
+        rpc_url = (
+            self.config.rofl.local_sapphire_url
+            if self.config.rofl.mode == "local"
+            else self.config.sapphire.rpc_url
+        )
 
-        payload = {
-            "jsonrpc": "2.0",
-            "method": "eth_chainId",
-            "params": [],
-            "id": 1
-        }
+        payload = {"jsonrpc": "2.0", "method": "eth_chainId", "params": [], "id": 1}
 
         try:
             async with self.http_session.post(rpc_url, json=payload) as response:

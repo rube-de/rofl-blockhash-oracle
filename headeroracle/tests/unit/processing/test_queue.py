@@ -24,7 +24,7 @@ class TestEventQueue:
         assert event.status == EventStatus.PENDING
 
         # Dequeue event
-        dequeued = await queue.dequeue(timeout=1.0)
+        dequeued = await queue.dequeue(wait_timeout=1.0)
 
         assert dequeued is not None
         assert dequeued.id == event.id

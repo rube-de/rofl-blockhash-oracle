@@ -117,7 +117,7 @@ class EventProcessor:
         while not self._stop_event.is_set():
             try:
                 # Get next event (blocks until available)
-                event = await self.queue.dequeue(timeout=1.0)
+                event = await self.queue.dequeue(wait_timeout=1.0)
                 if event is None:
                     continue  # Timeout, check stop event
 

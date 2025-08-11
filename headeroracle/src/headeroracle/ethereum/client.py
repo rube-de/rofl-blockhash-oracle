@@ -1,6 +1,5 @@
 """Ethereum Web3 client management."""
 
-
 import structlog
 
 logger = structlog.get_logger(__name__)

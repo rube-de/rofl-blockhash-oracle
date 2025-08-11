@@ -96,9 +96,7 @@ class RetryContext:
     delays: list[float]
 
 
-async def retry_with_policy[
-    T
-](
+async def retry_with_policy[T](
     func: Callable[[], T],
     policy: ExponentialBackoff,
     on_retry: Callable[[RetryContext], None] | None = None,

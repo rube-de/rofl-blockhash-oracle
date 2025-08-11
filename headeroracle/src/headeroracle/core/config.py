@@ -1,6 +1,5 @@
 """Configuration management for Header Oracle service."""
 
-
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 

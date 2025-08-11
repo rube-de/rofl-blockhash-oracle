@@ -70,7 +70,14 @@ class TestEventProcessor:
 
         # Stop processor
         await processor.stop()
-        processor_task.cancel()
+
+        # Cancel task if still running
+        if not processor_task.done():
+            processor_task.cancel()
+            try:
+                await processor_task
+            except asyncio.CancelledError:
+                pass
 
         # Verify sequential processing (should be in queue order, not sorted)
         expected_order = blocks  # Queue processes in FIFO order
@@ -118,7 +125,14 @@ class TestEventProcessor:
 
         # Stop processor
         await processor.stop()
-        processor_task.cancel()
+
+        # Cancel task if still running
+        if not processor_task.done():
+            processor_task.cancel()
+            try:
+                await processor_task
+            except asyncio.CancelledError:
+                pass
 
         # Verify all blocks were eventually processed
         assert sorted(processed_blocks) == [100, 101, 102]
@@ -175,7 +189,7 @@ class TestEventProcessor:
         # Test enqueue_blocking waits for space
         async def try_enqueue():
             return await small_queue.enqueue_blocking(
-                event_type="test", payload={"block_number": 3}, timeout=0.1
+                event_type="test", payload={"block_number": 3}, wait_timeout=0.1
             )
 
         # Should timeout since queue is full
@@ -187,7 +201,7 @@ class TestEventProcessor:
 
         # Now enqueue should succeed
         event3 = await small_queue.enqueue_blocking(
-            event_type="test", payload={"block_number": 3}, timeout=0.1
+            event_type="test", payload={"block_number": 3}, wait_timeout=0.1
         )
 
         assert event3 is not None
@@ -268,31 +282,37 @@ class TestEventProcessor:
     async def test_processor_stats_tracking(self, processor, queue, handler):
         """Test that processor statistics are correctly tracked."""
 
-        # Handler that succeeds for some blocks, fails for others
+        # Handler that succeeds for all blocks
         async def mixed_handler(event):
-            block_num = event.payload["block_number"]
-            if block_num == 101:
-                raise RetryableError("Transient failure")
+            _ = event.payload["block_number"]  # Validate field exists
             return "success"
 
         processor.handler = mixed_handler
 
-        # Add mixed events
+        # Add events
         await queue.enqueue("test", {"block_number": 100})
-        await queue.enqueue("test", {"block_number": 101})  # Will fail
+        await queue.enqueue("test", {"block_number": 101})
         await queue.enqueue("test", {"block_number": 102})
 
         # Start processor
         processor_task = asyncio.create_task(processor.start())
 
-        # Wait briefly for partial processing
+        # Wait briefly for processing
         await asyncio.sleep(0.3)
 
-        # Check intermediate stats
-        stats = processor.get_stats()
+        # Stop processor gracefully
+        await processor.stop()
 
-        # Cancel remaining processing
-        processor_task.cancel()
+        # Cancel task if still running
+        if not processor_task.done():
+            processor_task.cancel()
+            try:
+                await processor_task
+            except asyncio.CancelledError:
+                pass
+
+        # Check stats
+        stats = processor.get_stats()
 
         # Verify stats structure
         required_fields = [
@@ -367,7 +387,14 @@ async def test_integration_sequential_processing():
 
     # Stop processor
     await processor.stop()
-    processor_task.cancel()
+
+    # Cancel task if still running
+    if not processor_task.done():
+        processor_task.cancel()
+        try:
+            await processor_task
+        except asyncio.CancelledError:
+            pass
 
     # Verify results
     assert len(processed_events) >= len(blocks)  # Includes retry

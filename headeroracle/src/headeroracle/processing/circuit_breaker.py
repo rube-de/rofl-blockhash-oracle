@@ -124,7 +124,9 @@ class CircuitBreaker:
 
         raise CircuitOpenError(f"Circuit breaker '{self.name}' is OPEN")
 
-    async def _handle_half_open_state(self, fallback: Callable[[], T] | None) -> T | None:
+    async def _handle_half_open_state(
+        self, fallback: Callable[[], T] | None
+    ) -> T | None:
         """Handle circuit half-open state."""
         async with self._state_lock:
             if self._half_open_calls >= self.half_open_max_calls:
@@ -371,10 +373,7 @@ class CircuitBreaker:
             self._half_open_calls = 0
             self._last_failure_time = None
 
-            logger.info(
-                "Circuit breaker manually reset",
-                circuit=self.name
-            )
+            logger.info("Circuit breaker manually reset", circuit=self.name)
 
     def get_metrics(self) -> dict[str, Any]:
         """Get circuit breaker metrics.

@@ -5,30 +5,24 @@ class HeaderOracleError(Exception):
     """Base exception for all Header Oracle errors."""
 
 
-
 class ConfigurationError(HeaderOracleError):
     """Configuration-related errors."""
-
 
 
 class NetworkConnectionError(HeaderOracleError):
     """Network connection errors."""
 
 
-
 class EventProcessingError(HeaderOracleError):
     """Event processing pipeline errors."""
-
 
 
 class ProcessingError(EventProcessingError):
     """General processing error."""
 
 
-
 class TransactionError(HeaderOracleError):
     """Transaction submission errors."""
-
 
 
 class RetryableError(HeaderOracleError):
@@ -43,27 +37,21 @@ class MaxRetriesExceededError(RetryableError):
     """Maximum retry attempts exceeded."""
 
 
-
 class FatalError(HeaderOracleError):
     """Fatal errors that require service restart."""
-
 
 
 class QueueFullError(HeaderOracleError):
     """Event queue is full."""
 
 
-
 class QueueEmptyError(HeaderOracleError):
     """Event queue is empty."""
-
 
 
 class CircuitOpenError(HeaderOracleError):
     """Circuit breaker is open."""
 
 
-
 class CircuitHalfOpenError(HeaderOracleError):
     """Circuit breaker is half-open and at max calls."""
-
