@@ -59,7 +59,6 @@ class TestPingReceiverReader:
     def ping_receiver_reader(self, mock_web3, mock_contract):
         """Create a PingReceiverReader instance with mocked dependencies."""
         contract_address = "0x1234567890123456789012345678901234567890"
-        contract_abi = get_ping_receiver_abi()
 
         with patch("rofl_relayer.onchain.state_reader.PingReceiverReader.__init__") as mock_init:
             mock_init.return_value = None

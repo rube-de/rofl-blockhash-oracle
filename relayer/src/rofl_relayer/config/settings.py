@@ -93,11 +93,11 @@ class Settings(BaseSettings):
     environment: str = Field(default="development", description="Environment name")
 
     # Chain configurations
-    ethereum: ChainConfig = Field(default_factory=ChainConfig)
-    sapphire: ChainConfig = Field(default_factory=ChainConfig)
+    ethereum: ChainConfig | None = Field(default=None)
+    sapphire: ChainConfig | None = Field(default=None)
 
     # Contract addresses
-    contracts: ContractConfig = Field(default_factory=ContractConfig)
+    contracts: ContractConfig | None = Field(default=None)
 
     # Relayer settings
     relayer: RelayerConfig = Field(default_factory=RelayerConfig)

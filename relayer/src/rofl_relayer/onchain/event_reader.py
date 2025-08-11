@@ -97,7 +97,7 @@ async def get_processed_pings_for_reader(
         logger.error(
             "Error fetching processed pings", from_block=from_block, to_block=to_block, error=str(e)
         )
-        raise RPCError(f"Failed to get processed pings: {e}")
+        raise RPCError(f"Failed to get processed pings: {e}") from e
 
 
 class EventReader:
@@ -230,4 +230,4 @@ class EventReader:
                 to_block=to_block,
                 error=str(e),
             )
-            raise RPCError(f"Failed to get PingReceived events: {e}")
+            raise RPCError(f"Failed to get PingReceived events: {e}") from e

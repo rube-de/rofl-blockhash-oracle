@@ -67,7 +67,7 @@ class PingReceiverReader:
             logger.error(
                 "Failed to initialize PingReceiver contract", address=contract_address, error=str(e)
             )
-            raise RPCError(f"Failed to initialize contract: {e}")
+            raise RPCError(f"Failed to initialize contract: {e}") from e
 
     @async_retry()
     async def is_ping_processed(
@@ -114,7 +114,7 @@ class PingReceiverReader:
                 block_number=block_number,
                 error=str(e),
             )
-            raise RPCError(f"Contract logic error: {e}")
+            raise RPCError(f"Contract logic error: {e}") from e
         except Exception as e:
             logger.error(
                 "Error checking if ping is processed",
@@ -122,7 +122,7 @@ class PingReceiverReader:
                 block_number=block_number,
                 error=str(e),
             )
-            raise RPCError(f"Failed to check processed ping: {e}")
+            raise RPCError(f"Failed to check processed ping: {e}") from e
 
     @async_retry()
     async def get_latest_processed_block(self) -> int:
@@ -174,7 +174,7 @@ class PingReceiverReader:
 
         except Exception as e:
             logger.error("Error getting latest processed block", error=str(e))
-            raise RPCError(f"Failed to get latest processed block: {e}")
+            raise RPCError(f"Failed to get latest processed block: {e}") from e
 
     @async_retry()
     async def batch_check_processed(
@@ -230,7 +230,7 @@ class PingReceiverReader:
 
         except Exception as e:
             logger.error("Error in batch check processed", error=str(e))
-            raise RPCError(f"Failed to batch check processed pings: {e}")
+            raise RPCError(f"Failed to batch check processed pings: {e}") from e
 
     async def get_contract_info(self) -> dict[str, Any]:
         """
