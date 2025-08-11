@@ -5,9 +5,8 @@ This module provides ready-to-use chain configurations for popular
 blockchain networks including Ethereum and Oasis Sapphire.
 """
 
-from .models import ChainConfig
 from .connection_pool import Web3ConnectionManager
-
+from .models import ChainConfig
 
 # Pre-configured chain configurations for common networks
 ETHEREUM_MAINNET = ChainConfig(
@@ -58,16 +57,16 @@ OASIS_SAPPHIRE_TESTNET = ChainConfig(
 async def create_default_manager() -> Web3ConnectionManager:
     """
     Create a Web3ConnectionManager with default configurations for common networks.
-    
+
     Returns:
         Configured Web3ConnectionManager instance
     """
     manager = Web3ConnectionManager()
-    
+
     # Add common chain configurations
     manager.add_chain_config("ethereum", ETHEREUM_MAINNET)
     manager.add_chain_config("ethereum-sepolia", ETHEREUM_SEPOLIA)
     manager.add_chain_config("oasis-sapphire", OASIS_SAPPHIRE_MAINNET)
     manager.add_chain_config("oasis-sapphire-testnet", OASIS_SAPPHIRE_TESTNET)
-    
+
     return manager

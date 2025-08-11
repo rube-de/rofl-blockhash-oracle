@@ -6,19 +6,18 @@ It re-exports all the necessary classes and functions from the new modular struc
 """
 
 # Re-export models
-from .models import HealthStatus, RPCEndpoint, ChainConfig
-
-# Re-export connection manager
-from .connection_pool import Web3ConnectionManager
-
 # Re-export chain configurations
 from .chain_configs import (
     ETHEREUM_MAINNET,
     ETHEREUM_SEPOLIA,
     OASIS_SAPPHIRE_MAINNET,
     OASIS_SAPPHIRE_TESTNET,
-    create_default_manager
+    create_default_manager,
 )
+
+# Re-export connection manager
+from .connection_pool import Web3ConnectionManager
+from .models import ChainConfig, HealthStatus, RPCEndpoint
 
 # Make all exports available
 __all__ = [

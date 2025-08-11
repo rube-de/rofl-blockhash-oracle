@@ -30,7 +30,7 @@ lint:
 
 # Format code
 format:
-	uv run black src tests
+	uv run ruff format src tests
 	uv run ruff check --fix src tests
 
 # Clean cache and build files
