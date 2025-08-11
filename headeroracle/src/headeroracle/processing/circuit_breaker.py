@@ -84,8 +84,8 @@ class CircuitBreaker:
         return self._state
 
     async def call(
-        self, func: Callable[[], T], fallback: Callable[[], T] | None = None
-    ) -> T:
+        self, func: Callable[[], Any], fallback: Callable[[], Any] | None = None
+    ) -> Any:
         """Execute function through circuit breaker.
 
         Args:
@@ -114,7 +114,7 @@ class CircuitBreaker:
         # Execute the function
         return await self._execute_function(func)
 
-    async def _handle_open_state(self, fallback: Callable[[], T] | None) -> T:
+    async def _handle_open_state(self, fallback: Callable[[], Any] | None) -> Any:
         """Handle circuit open state."""
         self.metrics.record_rejection()
 
@@ -125,8 +125,8 @@ class CircuitBreaker:
         raise CircuitOpenError(f"Circuit breaker '{self.name}' is OPEN")
 
     async def _handle_half_open_state(
-        self, fallback: Callable[[], T] | None
-    ) -> T | None:
+        self, fallback: Callable[[], Any] | None
+    ) -> Any | None:
         """Handle circuit half-open state."""
         async with self._state_lock:
             if self._half_open_calls >= self.half_open_max_calls:
@@ -142,13 +142,16 @@ class CircuitBreaker:
             self._half_open_calls += 1
         return None
 
-    async def _execute_fallback(self, fallback: Callable[[], T]) -> T:
+    async def _execute_fallback(self, fallback: Callable[[], Any]) -> Any:
         """Execute fallback function."""
         if asyncio.iscoroutinefunction(fallback):
             return await fallback()
-        return fallback()
+        result = fallback()
+        if asyncio.iscoroutine(result):
+            return await result
+        return result
 
-    async def _execute_function(self, func: Callable[[], T]) -> T:
+    async def _execute_function(self, func: Callable[[], Any]) -> Any:
         """Execute the main function with monitoring."""
         start_time = time.time()
 
@@ -180,7 +183,7 @@ class CircuitBreaker:
                 async with self._state_lock:
                     self._half_open_calls -= 1
 
-    async def _check_state_transition(self):
+    async def _check_state_transition(self) -> None:
         """Check if state should transition."""
         async with self._state_lock:
             current_time = time.time()
@@ -216,7 +219,7 @@ class CircuitBreaker:
                     ):
                         await self._transition_to(CircuitState.OPEN)
 
-    async def _on_success(self, response_time: float):
+    async def _on_success(self, response_time: float) -> None:
         """Handle successful call.
 
         Args:
@@ -248,7 +251,7 @@ class CircuitBreaker:
                 if not self.failure_rate_threshold:
                     self._failure_count = 0
 
-    async def _on_failure(self, response_time: float, error: Exception):
+    async def _on_failure(self, response_time: float, error: Exception) -> None:
         """Handle failed call.
 
         Args:
@@ -288,7 +291,7 @@ class CircuitBreaker:
                 ):
                     await self._transition_to(CircuitState.OPEN)
 
-    async def _transition_to(self, new_state: CircuitState):
+    async def _transition_to(self, new_state: CircuitState) -> None:
         """Transition to new state.
 
         Args:
@@ -316,7 +319,7 @@ class CircuitBreaker:
             to_state=new_state.value,
         )
 
-    def _record_call(self, success: bool, response_time: float):
+    def _record_call(self, success: bool, response_time: float) -> None:
         """Record call in history for rate calculations.
 
         Args:
@@ -364,7 +367,7 @@ class CircuitBreaker:
 
         return (slow / total) * 100
 
-    async def reset(self):
+    async def reset(self) -> None:
         """Manually reset circuit breaker to closed state."""
         async with self._state_lock:
             await self._transition_to(CircuitState.CLOSED)
