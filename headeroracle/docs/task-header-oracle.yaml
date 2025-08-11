@@ -118,7 +118,7 @@ tasks:
 
   - id: "HO-CORE-003"
     title: "Error Handling & Recovery"
-    description: "Comprehensive error handling with categorization and recovery strategies"
+    description: "Comprehensive error handling with categorization and recovery strategies using circuit breaker pattern"
     type: "feature"
     priority: "high"
     status: "pending"
@@ -127,32 +127,59 @@ tasks:
     dependencies: ["HO-CORE-002"]
     subtasks:
       - id: "HO-CORE-003-1"
-        description: "Create custom exception hierarchy"
+        description: "Write failing tests for custom exception hierarchy"
         status: "pending"
         estimated_hours: 1
       - id: "HO-CORE-003-2"
-        description: "Implement error categorization (retryable/fatal)"
+        description: "Implement custom exception classes to pass tests"
         status: "pending"
-        estimated_hours: 2
+        estimated_hours: 1
       - id: "HO-CORE-003-3"
-        description: "Add dead letter queue for failed events"
+        description: "Write tests for error categorization (retryable/fatal)"
         status: "pending"
-        estimated_hours: 2
+        estimated_hours: 1
       - id: "HO-CORE-003-4"
-        description: "Create recovery strategies for different failure types"
+        description: "Implement error categorization logic"
         status: "pending"
         estimated_hours: 2
       - id: "HO-CORE-003-5"
+        description: "Write tests for circuit breaker integration with error handling"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-CORE-003-6"
+        description: "Enhance circuit breaker with error-specific strategies"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-003-7"
+        description: "Write tests for recovery strategies"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-CORE-003-8"
+        description: "Implement recovery strategies for different failure types"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-CORE-003-9"
+        description: "Write tests for critical error alerting"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-CORE-003-10"
         description: "Implement alerting for critical errors"
         status: "pending"
         estimated_hours: 1
+      - id: "HO-CORE-003-11"
+        description: "Refactor and optimize error handling code"
+        status: "pending"
+        estimated_hours: 1
     acceptance_criteria:
+      - "All tests written first and initially fail"
+      - "Tests pass after implementation"
+      - "100% test coverage for error handling paths"
       - "All errors categorized and logged"
-      - "Retryable errors automatically retry"
+      - "Retryable errors automatically retry via circuit breaker"
       - "Fatal errors trigger alerts"
-      - "Dead letter queue captures failed events"
-    testing_requirements: "Error injection tests, recovery scenario tests"
-    estimated_hours: 8
+      - "Circuit breaker prevents cascade failures"
+    testing_requirements: "TDD approach with unit tests written first, error injection tests, recovery scenario tests, circuit breaker state transition tests, minimum 95% code coverage"
+    estimated_hours: 14
     labels: ["feature", "error-handling", "reliability"]
 
   # Ethereum Integration Tasks
@@ -167,32 +194,59 @@ tasks:
     dependencies: ["HO-CORE-001"]
     subtasks:
       - id: "HO-ETH-001-1"
-        description: "Set up web3.py with connection pooling"
+        description: "Write failing tests for Web3 connection with pooling"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-001-2"
+        description: "Implement web3.py connection with pooling to pass tests"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ETH-001-2"
-        description: "Implement RPC endpoint failover"
+      - id: "HO-ETH-001-3"
+        description: "Write tests for RPC endpoint failover scenarios"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-001-4"
+        description: "Implement RPC endpoint failover logic"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-ETH-001-3"
-        description: "Add connection health monitoring"
+      - id: "HO-ETH-001-5"
+        description: "Write tests for connection health monitoring"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-001-6"
+        description: "Implement connection health monitoring"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ETH-001-4"
+      - id: "HO-ETH-001-7"
+        description: "Write tests for abstraction layer interface"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-001-8"
         description: "Create abstraction layer for future Helios migration"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ETH-001-5"
+      - id: "HO-ETH-001-9"
+        description: "Write tests for rate limiting behavior"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-001-10"
         description: "Implement rate limiting for RPC calls"
         status: "pending"
         estimated_hours: 1
+      - id: "HO-ETH-001-11"
+        description: "Integration tests for complete connection management"
+        status: "pending"
+        estimated_hours: 1
     acceptance_criteria:
+      - "All tests written first following TDD"
+      - "Tests validate connection pooling, failover, and monitoring"
       - "Web3 connection established and maintained"
       - "Automatic failover on connection loss"
       - "Rate limiting prevents RPC throttling"
       - "Health metrics available"
-    testing_requirements: "Connection failure tests, failover tests"
-    estimated_hours: 10
+      - "95% test coverage for connection management"
+    testing_requirements: "TDD with unit tests first, mock RPC responses, connection failure tests, failover tests, rate limiting tests"
+    estimated_hours: 16
     labels: ["feature", "ethereum", "web3"]
 
   - id: "HO-ETH-002"
@@ -206,32 +260,58 @@ tasks:
     dependencies: ["HO-ETH-001"]
     subtasks:
       - id: "HO-ETH-002-1"
-        description: "Create BlockDispatched event filter"
+        description: "Write failing tests for BlockDispatched event filter"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-002-2"
+        description: "Create BlockDispatched event filter to pass tests"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ETH-002-2"
+      - id: "HO-ETH-002-3"
+        description: "Write tests for event subscription with reconnection"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-002-4"
         description: "Implement event subscription with reconnection logic"
         status: "pending"
         estimated_hours: 4
-      - id: "HO-ETH-002-3"
-        description: "Add block reorganization handling"
+      - id: "HO-ETH-002-5"
+        description: "Write tests for block reorganization scenarios"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ETH-002-6"
+        description: "Add block reorganization handling logic"
         status: "pending"
         estimated_hours: 4
-      - id: "HO-ETH-002-4"
+      - id: "HO-ETH-002-7"
+        description: "Write tests for event deduplication"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-002-8"
         description: "Create event deduplication logic"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-ETH-002-5"
+      - id: "HO-ETH-002-9"
+        description: "Write tests for lag monitoring"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-002-10"
         description: "Implement lag monitoring (< 5s target)"
         status: "pending"
         estimated_hours: 3
+      - id: "HO-ETH-002-11"
+        description: "Integration tests for complete event monitoring"
+        status: "pending"
+        estimated_hours: 1
     acceptance_criteria:
+      - "All tests written first using TDD"
       - "BlockDispatched events captured reliably"
       - "Reorganizations handled correctly"
       - "No duplicate event processing"
       - "Event lag < 5 seconds"
-    testing_requirements: "Event simulation tests, reorg tests"
-    estimated_hours: 16
+      - "95% test coverage for event monitoring"
+    testing_requirements: "TDD approach, mock event generation, event simulation tests, reorg tests, lag measurement tests"
+    estimated_hours: 24
     labels: ["feature", "ethereum", "events"]
 
   - id: "HO-ETH-003"
@@ -245,31 +325,53 @@ tasks:
     dependencies: ["HO-ETH-002"]
     subtasks:
       - id: "HO-ETH-003-1"
+        description: "Write tests for 12-confirmation waiting logic"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-003-2"
         description: "Implement 12-confirmation waiting logic"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-ETH-003-2"
+      - id: "HO-ETH-003-3"
+        description: "Write tests for finality state machine transitions"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-003-4"
         description: "Create finality state machine"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-ETH-003-3"
+      - id: "HO-ETH-003-5"
+        description: "Write tests for block timestamp validation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-003-6"
         description: "Add block timestamp validation"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ETH-003-4"
+      - id: "HO-ETH-003-7"
+        description: "Write tests for timeout scenarios"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-003-8"
         description: "Implement finality timeout handling"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ETH-003-5"
+      - id: "HO-ETH-003-9"
+        description: "Write tests for finality metrics"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-003-10"
         description: "Create metrics for finality times"
         status: "pending"
         estimated_hours: 2
     acceptance_criteria:
+      - "Tests written first for all functionality"
       - "Waits for 12 confirmations before processing"
       - "Handles finality timeouts gracefully"
       - "Metrics track finality performance"
-    testing_requirements: "Finality simulation tests, timeout tests"
-    estimated_hours: 12
+      - "95% test coverage for finality tracking"
+    testing_requirements: "TDD methodology, finality simulation tests, timeout tests, mock blockchain data"
+    estimated_hours: 17
     labels: ["feature", "ethereum", "finality"]
 
   - id: "HO-ETH-004"
@@ -283,31 +385,54 @@ tasks:
     dependencies: ["HO-ETH-003"]
     subtasks:
       - id: "HO-ETH-004-1"
+        description: "Write tests for eth_getBlockByNumber calls"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-004-2"
         description: "Implement eth_getBlockByNumber calls"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ETH-004-2"
+      - id: "HO-ETH-004-3"
+        description: "Write tests for receiptsRoot extraction and validation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-004-4"
         description: "Extract and validate receiptsRoot"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ETH-004-3"
+      - id: "HO-ETH-004-5"
+        description: "Write tests for block caching"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-004-6"
         description: "Add caching for recent blocks"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ETH-004-4"
+      - id: "HO-ETH-004-7"
+        description: "Write tests for batch fetching"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-004-8"
         description: "Implement batch fetching optimization"
         status: "pending"
         estimated_hours: 1
-      - id: "HO-ETH-004-5"
+      - id: "HO-ETH-004-9"
+        description: "Write tests for receipt root format validation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ETH-004-10"
         description: "Create validation for receipt root format"
         status: "pending"
         estimated_hours: 1
     acceptance_criteria:
+      - "All tests written first"
       - "Successfully fetches receiptsRoot"
       - "Validates root format"
       - "Caching improves performance"
-    testing_requirements: "Mock RPC response tests, validation tests"
-    estimated_hours: 8
+      - "Batch fetching reduces RPC calls"
+      - "95% test coverage"
+    testing_requirements: "TDD approach, mock RPC response tests, validation tests, cache hit/miss tests"
+    estimated_hours: 13
     labels: ["feature", "ethereum", "receipts"]
 
   # ROFL Integration Tasks
@@ -322,32 +447,54 @@ tasks:
     dependencies: ["HO-CORE-001"]
     subtasks:
       - id: "HO-ROFL-001-1"
-        description: "Create abstraction interface for transaction submission"
+        description: "Write tests for transaction submission interface"
         status: "pending"
         estimated_hours: 1
       - id: "HO-ROFL-001-2"
-        description: "Implement environment detection (ROFL runtime vs local)"
+        description: "Create abstraction interface for transaction submission"
         status: "pending"
         estimated_hours: 1
       - id: "HO-ROFL-001-3"
-        description: "Implement ROFL REST API client for production mode"
+        description: "Write tests for environment detection logic"
         status: "pending"
-        estimated_hours: 2
+        estimated_hours: 1
       - id: "HO-ROFL-001-4"
-        description: "Implement Web3 client for local mode"
+        description: "Implement environment detection (ROFL runtime vs local)"
         status: "pending"
         estimated_hours: 1
       - id: "HO-ROFL-001-5"
+        description: "Write tests for ROFL REST API client"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-001-6"
+        description: "Implement ROFL REST API client for production mode"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-ROFL-001-7"
+        description: "Write tests for Web3 local mode client"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-001-8"
+        description: "Implement Web3 client for local mode"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-001-9"
+        description: "Write tests for mode-specific configuration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-001-10"
         description: "Create mode-specific configuration loader"
         status: "pending"
         estimated_hours: 1
     acceptance_criteria:
+      - "All tests written first and initially fail"
       - "Automatic detection of runtime environment"
       - "Seamless switching between ROFL and local modes"
       - "Both submission methods tested and functional"
       - "Configuration properly loaded based on environment"
-    testing_requirements: "Unit tests for both modes, environment detection tests"
-    estimated_hours: 6
+      - "95% test coverage for abstraction layer"
+    testing_requirements: "TDD approach, unit tests for both modes, environment detection tests, mock ROFL and Web3 responses"
+    estimated_hours: 11
     labels: ["infrastructure", "abstraction", "dual-mode"]
 
   - id: "HO-LOCAL-001"
@@ -361,32 +508,58 @@ tasks:
     dependencies: ["HO-CORE-001"]
     subtasks:
       - id: "HO-LOCAL-001-1"
+        description: "Write tests for Docker Compose configuration validation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-LOCAL-001-2"
         description: "Create Docker Compose configuration for header oracle"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-LOCAL-001-2"
-        description: "Set up Web3 client for Sapphire localnet (http://localhost:8545)"
-        status: "pending"
-        estimated_hours: 2
       - id: "HO-LOCAL-001-3"
-        description: "Configure test mnemonic for local transaction signing"
+        description: "Write tests for Sapphire localnet connection"
         status: "pending"
         estimated_hours: 1
       - id: "HO-LOCAL-001-4"
+        description: "Set up Web3 client for Sapphire localnet (http://localhost:8545)"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-LOCAL-001-5"
+        description: "Write tests for mnemonic-based signing"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-LOCAL-001-6"
+        description: "Configure test mnemonic for local transaction signing"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-LOCAL-001-7"
+        description: "Write tests for environment variable configuration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-LOCAL-001-8"
         description: "Add RoflAdapter contract address as environment variable"
         status: "pending"
         estimated_hours: 1
-      - id: "HO-LOCAL-001-5"
+      - id: "HO-LOCAL-001-9"
+        description: "Write tests for local transaction submission"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-LOCAL-001-10"
         description: "Create local mode transaction submission logic"
         status: "pending"
         estimated_hours: 2
+      - id: "HO-LOCAL-001-11"
+        description: "Integration tests for complete local environment"
+        status: "pending"
+        estimated_hours: 1
     acceptance_criteria:
+      - "All tests written first using TDD"
       - "Docker Compose starts header oracle successfully"
       - "Connects to local Sapphire at http://localhost:8545"
       - "Uses test mnemonic for signing transactions"
       - "Successfully submits headers to local RoflAdapter"
-    testing_requirements: "Local integration tests, Docker Compose validation"
-    estimated_hours: 8
+      - "90% test coverage for local environment components"
+    testing_requirements: "TDD methodology, local integration tests, Docker Compose validation, mock contract interactions"
+    estimated_hours: 14
     labels: ["infrastructure", "docker", "local-testing"]
 
   - id: "HO-ROFL-002"
@@ -400,32 +573,54 @@ tasks:
     dependencies: ["HO-ROFL-001", "HO-LOCAL-001"]
     subtasks:
       - id: "HO-ROFL-002-1"
+        description: "Write tests for storeBlockHeader transaction payload"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-002-2"
         description: "Build transaction payload for storeBlockHeader calls"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ROFL-002-2"
+      - id: "HO-ROFL-002-3"
+        description: "Write tests for ROFL mode submission"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-002-4"
         description: "Implement ROFL mode submission via REST API"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ROFL-002-3"
+      - id: "HO-ROFL-002-5"
+        description: "Write tests for local mode submission"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-002-6"
         description: "Implement local mode submission via Web3"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ROFL-002-4"
+      - id: "HO-ROFL-002-7"
+        description: "Write tests for unified error handling"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-002-8"
         description: "Add unified error handling for both modes"
         status: "pending"
         estimated_hours: 1
-      - id: "HO-ROFL-002-5"
+      - id: "HO-ROFL-002-9"
+        description: "Write tests for retry mechanism"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-002-10"
         description: "Create retry mechanism with mode-specific logic"
         status: "pending"
         estimated_hours: 1
     acceptance_criteria:
+      - "All tests written first"
       - "Transactions work in both ROFL and local modes"
       - "Automatic mode selection based on environment"
       - "Proper error handling for each mode"
       - "Transaction confirmation tracking"
-    testing_requirements: "Unit tests for both modes, integration tests"
-    estimated_hours: 8
+      - "95% test coverage"
+    testing_requirements: "TDD approach, unit tests for both modes, integration tests, mock REST and Web3 responses"
+    estimated_hours: 13
     labels: ["feature", "dual-mode", "transactions"]
 
   - id: "HO-ROFL-003"
@@ -439,32 +634,58 @@ tasks:
     dependencies: ["HO-ROFL-002", "HO-ETH-004"]
     subtasks:
       - id: "HO-ROFL-003-1"
+        description: "Write tests for RoflAdapter contract interface"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-003-2"
         description: "Create RoflAdapter contract ABI interface"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ROFL-003-2"
+      - id: "HO-ROFL-003-3"
+        description: "Write tests for storeBlockHeader payload construction"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-003-4"
         description: "Build storeBlockHeader transaction payload"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-ROFL-003-3"
+      - id: "HO-ROFL-003-5"
+        description: "Write tests for gas estimation logic"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-003-6"
         description: "Implement gas estimation for Sapphire transactions"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-ROFL-003-4"
+      - id: "HO-ROFL-003-7"
+        description: "Write tests for submission queue and retry"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-003-8"
         description: "Create submission queue with retry logic"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-ROFL-003-5"
+      - id: "HO-ROFL-003-9"
+        description: "Write tests for idempotency checks"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-003-10"
         description: "Add idempotency checks before submission"
         status: "pending"
         estimated_hours: 3
+      - id: "HO-ROFL-003-11"
+        description: "Integration tests for complete pipeline"
+        status: "pending"
+        estimated_hours: 1
     acceptance_criteria:
+      - "All tests written first following TDD"
       - "Headers submitted via ROFL REST API /api/v1/tx"
       - "Transactions authenticated automatically by ROFL"
       - "Gas properly estimated for Sapphire"
       - "Idempotent submissions prevent duplicates"
-    testing_requirements: "REST API integration tests, contract interaction tests"
-    estimated_hours: 14
+      - "95% test coverage for pipeline"
+    testing_requirements: "TDD methodology, REST API integration tests, contract interaction tests, idempotency tests"
+    estimated_hours: 20
     labels: ["feature", "rofl", "rest-api"]
 
   - id: "HO-ROFL-004"
@@ -478,38 +699,60 @@ tasks:
     dependencies: ["HO-ROFL-003"]
     subtasks:
       - id: "HO-ROFL-004-1"
+        description: "Write tests for transaction monitoring"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-004-2"
         description: "Implement transaction monitoring"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ROFL-004-2"
+      - id: "HO-ROFL-004-3"
+        description: "Write tests for confirmation tracking"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-004-4"
         description: "Add confirmation tracking"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ROFL-004-3"
+      - id: "HO-ROFL-004-5"
+        description: "Write tests for stuck transaction detection"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-004-6"
         description: "Create resubmission logic for stuck transactions"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-ROFL-004-4"
+      - id: "HO-ROFL-004-7"
+        description: "Write tests for nonce management"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-004-8"
         description: "Implement nonce management"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-ROFL-004-5"
+      - id: "HO-ROFL-004-9"
+        description: "Write tests for transaction metrics"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-ROFL-004-10"
         description: "Add transaction metrics and logging"
         status: "pending"
         estimated_hours: 1
     acceptance_criteria:
+      - "All tests written first"
       - "Transactions monitored to confirmation"
       - "Stuck transactions resubmitted"
       - "Nonce conflicts resolved"
       - "Metrics track success rates"
-    testing_requirements: "Transaction failure tests, resubmission tests"
-    estimated_hours: 10
+      - "95% test coverage"
+    testing_requirements: "TDD approach, transaction failure tests, resubmission tests, nonce conflict tests"
+    estimated_hours: 15
     labels: ["feature", "rofl", "transactions"]
 
   # Testing Tasks
   - id: "HO-TEST-001"
     title: "Unit Test Suite"
-    description: "Comprehensive unit tests for all components"
+    description: "Comprehensive unit tests for all components using TDD methodology"
     type: "test"
     priority: "high"
     status: "pending"
@@ -518,37 +761,51 @@ tasks:
     dependencies: ["HO-CORE-003", "HO-ETH-004", "HO-ROFL-004"]
     subtasks:
       - id: "HO-TEST-001-1"
+        description: "Review existing code to identify missing test coverage"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-001-2"
         description: "Create test fixtures for events and blocks"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-TEST-001-2"
-        description: "Mock Ethereum RPC responses"
-        status: "pending"
-        estimated_hours: 3
       - id: "HO-TEST-001-3"
-        description: "Mock ROFL SDK interactions"
+        description: "Implement comprehensive mock for Ethereum RPC responses"
         status: "pending"
         estimated_hours: 3
       - id: "HO-TEST-001-4"
-        description: "Test error handling paths"
-        status: "pending"
-        estimated_hours: 4
-      - id: "HO-TEST-001-5"
-        description: "Test retry and recovery logic"
+        description: "Implement comprehensive mock for ROFL SDK interactions"
         status: "pending"
         estimated_hours: 3
+      - id: "HO-TEST-001-5"
+        description: "Write tests for all error handling paths"
+        status: "pending"
+        estimated_hours: 4
+      - id: "HO-TEST-001-6"
+        description: "Write tests for retry and recovery logic"
+        status: "pending"
+        estimated_hours: 3
+      - id: "HO-TEST-001-7"
+        description: "Ensure TDD compliance for new features"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-001-8"
+        description: "Generate and review coverage reports"
+        status: "pending"
+        estimated_hours: 1
     acceptance_criteria:
-      - "Code coverage > 90%"
+      - "All new code follows TDD methodology"
+      - "Code coverage > 95%"
       - "All critical paths tested"
       - "Error scenarios covered"
       - "Mocks properly isolated"
-    testing_requirements: "pytest, coverage reports"
-    estimated_hours: 16
+      - "Tests serve as documentation"
+    testing_requirements: "TDD enforcement, pytest, coverage reports, mock frameworks, test-first development"
+    estimated_hours: 21
     labels: ["test", "unit-test", "quality"]
 
   - id: "HO-TEST-002"
     title: "Integration Tests"
-    description: "End-to-end integration testing with test networks"
+    description: "End-to-end integration testing with test networks using TDD approach"
     type: "test"
     priority: "high"
     status: "pending"
@@ -557,36 +814,54 @@ tasks:
     dependencies: ["HO-TEST-001"]
     subtasks:
       - id: "HO-TEST-002-1"
+        description: "Write integration test specifications before implementation"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-002-2"
         description: "Set up test Ethereum node (Ganache/Hardhat)"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-TEST-002-2"
+      - id: "HO-TEST-002-3"
         description: "Create contract deployment fixtures"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-TEST-002-3"
-        description: "Test end-to-end event processing"
+      - id: "HO-TEST-002-4"
+        description: "Write failing tests for end-to-end event processing"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-002-5"
+        description: "Implement end-to-end event processing to pass tests"
         status: "pending"
         estimated_hours: 5
-      - id: "HO-TEST-002-4"
-        description: "Test finality waiting behavior"
+      - id: "HO-TEST-002-6"
+        description: "Write tests for finality waiting behavior"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-002-7"
+        description: "Verify finality waiting implementation"
         status: "pending"
         estimated_hours: 4
-      - id: "HO-TEST-002-5"
+      - id: "HO-TEST-002-8"
+        description: "Write performance validation tests"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-002-9"
         description: "Validate performance targets (60s typical)"
         status: "pending"
         estimated_hours: 5
     acceptance_criteria:
+      - "Tests written before implementation"
       - "Full flow works on test network"
       - "Performance targets met"
       - "All components integrated"
-    testing_requirements: "Docker compose setup, test contracts"
-    estimated_hours: 20
+      - "Tests document expected behavior"
+    testing_requirements: "TDD methodology, Docker compose setup, test contracts, behavior-driven testing"
+    estimated_hours: 28
     labels: ["test", "integration", "e2e"]
 
   - id: "HO-TEST-003"
     title: "Load & Performance Testing"
-    description: "Validate performance under load"
+    description: "Validate performance under load with test-driven benchmarks"
     type: "performance"
     priority: "medium"
     status: "pending"
@@ -595,37 +870,59 @@ tasks:
     dependencies: ["HO-TEST-002"]
     subtasks:
       - id: "HO-TEST-003-1"
-        description: "Create event generation scripts"
+        description: "Define performance requirements and write test specifications"
         status: "pending"
         estimated_hours: 2
       - id: "HO-TEST-003-2"
+        description: "Create event generation scripts with configurable load"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-003-3"
+        description: "Write performance benchmark tests"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-003-4"
         description: "Implement performance benchmarks"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-TEST-003-3"
+      - id: "HO-TEST-003-5"
+        description: "Write tests for concurrent event processing"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-TEST-003-6"
         description: "Test concurrent event processing"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-TEST-003-4"
+      - id: "HO-TEST-003-7"
+        description: "Write uptime validation tests"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-TEST-003-8"
         description: "Validate 99.9% uptime target"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-TEST-003-5"
+      - id: "HO-TEST-003-9"
+        description: "Write resource usage tests"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-TEST-003-10"
         description: "Test resource usage under load"
         status: "pending"
         estimated_hours: 2
     acceptance_criteria:
+      - "Performance tests written before optimization"
       - "Handles expected load"
       - "Latency targets met under load"
       - "Resource usage acceptable"
       - "99.9% uptime achievable"
-    testing_requirements: "Load testing tools, metrics collection"
-    estimated_hours: 12
+      - "Benchmarks reproducible"
+    testing_requirements: "TDD for performance, load testing tools, metrics collection, baseline establishment"
+    estimated_hours: 19
     labels: ["test", "performance", "load"]
 
   - id: "HO-TEST-004"
     title: "Chaos Engineering Tests"
-    description: "Test failure scenarios and recovery"
+    description: "Test failure scenarios and recovery using TDD chaos methodology"
     type: "test"
     priority: "medium"
     status: "pending"
@@ -634,37 +931,63 @@ tasks:
     dependencies: ["HO-TEST-002"]
     subtasks:
       - id: "HO-TEST-004-1"
+        description: "Define failure scenarios and write test specifications"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-TEST-004-2"
+        description: "Write tests for RPC endpoint failure handling"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-TEST-004-3"
         description: "Test RPC endpoint failures"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-TEST-004-2"
+      - id: "HO-TEST-004-4"
+        description: "Write tests for network partition scenarios"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-TEST-004-5"
         description: "Simulate network partitions"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-TEST-004-3"
+      - id: "HO-TEST-004-6"
+        description: "Write tests for block reorganization handling"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-TEST-004-7"
         description: "Test block reorganizations"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-TEST-004-4"
+      - id: "HO-TEST-004-8"
+        description: "Write tests for TEE restart recovery"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-TEST-004-9"
         description: "Validate recovery from TEE restarts"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-TEST-004-5"
+      - id: "HO-TEST-004-10"
+        description: "Write tests for transaction failure recovery"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-TEST-004-11"
         description: "Test transaction failures and retries"
         status: "pending"
         estimated_hours: 2
     acceptance_criteria:
+      - "Failure tests written before resilience implementation"
       - "Recovers from all failure scenarios"
       - "No data loss during failures"
       - "Automatic recovery functional"
-    testing_requirements: "Chaos engineering tools, failure injection"
-    estimated_hours: 14
+      - "Recovery behavior well-documented through tests"
+    testing_requirements: "TDD chaos engineering, failure injection, recovery verification, resilience patterns"
+    estimated_hours: 21
     labels: ["test", "chaos", "reliability"]
 
   # Infrastructure Tasks
   - id: "HO-INFRA-001"
     title: "Docker Configuration"
-    description: "Create Docker image for TEE deployment"
+    description: "Create Docker image for TEE deployment using TDD for configuration validation"
     type: "infrastructure"
     priority: "high"
     status: "pending"
@@ -673,36 +996,58 @@ tasks:
     dependencies: ["HO-CORE-001"]
     subtasks:
       - id: "HO-INFRA-001-1"
+        description: "Write tests for Dockerfile validation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-001-2"
         description: "Create multi-stage Dockerfile"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-001-2"
+      - id: "HO-INFRA-001-3"
+        description: "Write tests for image size requirements"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-001-4"
         description: "Optimize image size"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-001-3"
+      - id: "HO-INFRA-001-5"
+        description: "Write tests for TEE runtime configuration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-001-6"
         description: "Configure TEE runtime requirements"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-001-4"
+      - id: "HO-INFRA-001-7"
+        description: "Write tests for volume mount configuration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-001-8"
         description: "Set up volume mounts for keys"
         status: "pending"
         estimated_hours: 1
-      - id: "HO-INFRA-001-5"
+      - id: "HO-INFRA-001-9"
+        description: "Write tests for docker-compose configuration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-001-10"
         description: "Create docker-compose for local testing"
         status: "pending"
         estimated_hours: 1
     acceptance_criteria:
+      - "Configuration tests written first"
       - "Docker image builds successfully"
       - "TEE requirements satisfied"
       - "Local testing functional"
-    testing_requirements: "Container security scanning"
-    estimated_hours: 8
+      - "Security scanning passes"
+    testing_requirements: "TDD for infrastructure as code, container security scanning, build validation tests"
+    estimated_hours: 13
     labels: ["infrastructure", "docker", "deployment"]
 
   - id: "HO-INFRA-002"
     title: "CI/CD Pipeline"
-    description: "Automated testing and deployment pipeline"
+    description: "Automated testing and deployment pipeline with TDD for pipeline configuration"
     type: "infrastructure"
     priority: "medium"
     status: "pending"
@@ -711,37 +1056,58 @@ tasks:
     dependencies: ["HO-INFRA-001", "HO-TEST-001"]
     subtasks:
       - id: "HO-INFRA-002-1"
+        description: "Write tests for GitHub Actions workflow validation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-002-2"
         description: "Set up GitHub Actions workflow"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-002-2"
+      - id: "HO-INFRA-002-3"
+        description: "Write tests for automated testing configuration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-002-4"
         description: "Configure automated testing"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-002-3"
+      - id: "HO-INFRA-002-5"
+        description: "Write tests for Docker build and push process"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-002-6"
         description: "Create Docker image build and push"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-002-4"
+      - id: "HO-INFRA-002-7"
+        description: "Write tests for security scanning integration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-002-8"
         description: "Add security scanning"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-002-5"
+      - id: "HO-INFRA-002-9"
+        description: "Write tests for deployment automation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-002-10"
         description: "Implement deployment automation"
         status: "pending"
         estimated_hours: 2
     acceptance_criteria:
+      - "Pipeline tests written first"
       - "CI runs on every commit"
       - "Tests pass before deployment"
       - "Security scanning enabled"
       - "Automated deployment works"
-    testing_requirements: "Pipeline validation tests"
-    estimated_hours: 10
+    testing_requirements: "TDD for CI/CD configuration, pipeline validation tests, workflow testing"
+    estimated_hours: 15
     labels: ["infrastructure", "ci-cd", "automation"]
 
   - id: "HO-INFRA-003"
     title: "Deployment Configuration"
-    description: "Production deployment setup"
+    description: "Production deployment setup with TDD for Kubernetes manifests"
     type: "infrastructure"
     priority: "high"
     status: "pending"
@@ -750,37 +1116,58 @@ tasks:
     dependencies: ["HO-INFRA-001"]
     subtasks:
       - id: "HO-INFRA-003-1"
+        description: "Write tests for Kubernetes manifest validation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-003-2"
         description: "Create Kubernetes manifests"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-INFRA-003-2"
+      - id: "HO-INFRA-003-3"
+        description: "Write tests for resource limit configuration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-003-4"
         description: "Configure resource limits"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-003-3"
+      - id: "HO-INFRA-003-5"
+        description: "Write tests for secrets management"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-003-6"
         description: "Set up secrets management"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-INFRA-003-4"
+      - id: "HO-INFRA-003-7"
+        description: "Write tests for rolling update behavior"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-003-8"
         description: "Implement rolling updates"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-003-5"
+      - id: "HO-INFRA-003-9"
+        description: "Write tests for health check probes"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-003-10"
         description: "Add readiness/liveness probes"
         status: "pending"
         estimated_hours: 2
     acceptance_criteria:
+      - "Deployment tests written first"
       - "Deployable to Kubernetes"
       - "Secrets securely managed"
       - "Zero-downtime updates"
       - "Health checks functional"
-    testing_requirements: "Deployment validation"
-    estimated_hours: 12
+    testing_requirements: "TDD for K8s configs, deployment validation, manifest testing, secrets testing"
+    estimated_hours: 17
     labels: ["infrastructure", "kubernetes", "production"]
 
   - id: "HO-INFRA-004"
     title: "Environment Setup"
-    description: "Configure testnet and mainnet environments"
+    description: "Configure testnet and mainnet environments with TDD for configuration management"
     type: "infrastructure"
     priority: "medium"
     status: "pending"
@@ -789,38 +1176,55 @@ tasks:
     dependencies: ["HO-INFRA-003"]
     subtasks:
       - id: "HO-INFRA-004-1"
+        description: "Write tests for testnet configuration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-004-2"
         description: "Configure testnet deployment"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-004-2"
+      - id: "HO-INFRA-004-3"
+        description: "Write tests for mainnet configuration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-004-4"
         description: "Set up mainnet deployment"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-004-3"
+      - id: "HO-INFRA-004-5"
+        description: "Write tests for environment-specific configs"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-004-6"
         description: "Create environment-specific configs"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-INFRA-004-4"
+      - id: "HO-INFRA-004-7"
+        description: "Write tests for feature flag behavior"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-INFRA-004-8"
         description: "Implement feature flags"
         status: "pending"
         estimated_hours: 1
-      - id: "HO-INFRA-004-5"
+      - id: "HO-INFRA-004-9"
         description: "Document deployment procedures"
         status: "pending"
         estimated_hours: 1
     acceptance_criteria:
+      - "Environment tests written first"
       - "Testnet deployment functional"
       - "Mainnet ready for deployment"
       - "Environment configs managed"
       - "Deployment documented"
-    testing_requirements: "Environment validation"
-    estimated_hours: 8
+    testing_requirements: "TDD for environment configs, environment validation, config testing"
+    estimated_hours: 12
     labels: ["infrastructure", "environment", "configuration"]
 
   # Monitoring Tasks
   - id: "HO-MON-001"
     title: "Metrics Implementation"
-    description: "Implement comprehensive metrics collection"
+    description: "Implement comprehensive metrics collection with TDD for observability"
     type: "monitoring"
     priority: "high"
     status: "pending"
@@ -829,37 +1233,59 @@ tasks:
     dependencies: ["HO-CORE-002"]
     subtasks:
       - id: "HO-MON-001-1"
+        description: "Write tests for Prometheus metrics integration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-001-2"
         description: "Set up Prometheus metrics"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-001-2"
+      - id: "HO-MON-001-3"
+        description: "Write tests for SLO metrics"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-001-4"
         description: "Create custom metrics for SLOs"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-001-3"
+      - id: "HO-MON-001-5"
+        description: "Write tests for event processing metrics"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-001-6"
         description: "Implement event processing metrics"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-001-4"
+      - id: "HO-MON-001-7"
+        description: "Write tests for latency measurement"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-001-8"
         description: "Add latency histograms"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-001-5"
+      - id: "HO-MON-001-9"
+        description: "Write tests for dashboard data"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-001-10"
         description: "Create dashboard templates"
         status: "pending"
         estimated_hours: 2
     acceptance_criteria:
+      - "Metrics tests written first"
       - "All key metrics collected"
       - "SLO metrics available"
       - "Dashboards functional"
       - "Latency tracked"
-    testing_requirements: "Metrics validation"
-    estimated_hours: 10
+      - "95% test coverage for metrics"
+    testing_requirements: "TDD for metrics, metrics validation, dashboard testing"
+    estimated_hours: 15
     labels: ["monitoring", "metrics", "observability"]
 
   - id: "HO-MON-002"
     title: "Logging Infrastructure"
-    description: "Structured logging with aggregation"
+    description: "Structured logging with aggregation using TDD for log validation"
     type: "monitoring"
     priority: "medium"
     status: "pending"
@@ -868,37 +1294,58 @@ tasks:
     dependencies: ["HO-CORE-001"]
     subtasks:
       - id: "HO-MON-002-1"
+        description: "Write tests for structured logging format"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-002-2"
         description: "Implement structured logging"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-002-2"
+      - id: "HO-MON-002-3"
+        description: "Write tests for trace correlation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-002-4"
         description: "Add trace correlation IDs"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-002-3"
+      - id: "HO-MON-002-5"
+        description: "Write tests for log aggregation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-002-6"
         description: "Configure log aggregation"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-002-4"
+      - id: "HO-MON-002-7"
+        description: "Write tests for log parsing rules"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-002-8"
         description: "Create log parsing rules"
         status: "pending"
         estimated_hours: 1
-      - id: "HO-MON-002-5"
+      - id: "HO-MON-002-9"
+        description: "Write tests for retention policies"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-002-10"
         description: "Set up log retention policies"
         status: "pending"
         estimated_hours: 1
     acceptance_criteria:
+      - "Logging tests written first"
       - "Structured JSON logs"
       - "Trace IDs correlate requests"
       - "Logs aggregated centrally"
       - "Retention policies set"
-    testing_requirements: "Log format validation"
-    estimated_hours: 8
+    testing_requirements: "TDD for logging, log format validation, correlation testing"
+    estimated_hours: 13
     labels: ["monitoring", "logging", "observability"]
 
   - id: "HO-MON-003"
     title: "Alerting Configuration"
-    description: "Set up alerting for critical issues"
+    description: "Set up alerting for critical issues with TDD for alert rules"
     type: "monitoring"
     priority: "high"
     status: "pending"
@@ -907,37 +1354,54 @@ tasks:
     dependencies: ["HO-MON-001"]
     subtasks:
       - id: "HO-MON-003-1"
+        description: "Write tests for SLO-based alert rules"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-003-2"
         description: "Define SLO-based alerts"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-003-2"
+      - id: "HO-MON-003-3"
         description: "Create runbook for each alert"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-003-3"
-        description: "Configure PagerDuty integration"
-        status: "pending"
-        estimated_hours: 2
       - id: "HO-MON-003-4"
-        description: "Set up escalation policies"
+        description: "Write tests for PagerDuty integration"
         status: "pending"
         estimated_hours: 1
       - id: "HO-MON-003-5"
+        description: "Configure PagerDuty integration"
+        status: "pending"
+        estimated_hours: 2
+      - id: "HO-MON-003-6"
+        description: "Write tests for escalation policies"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-003-7"
+        description: "Set up escalation policies"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-003-8"
+        description: "Write tests for alert suppression"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-003-9"
         description: "Implement alert suppression rules"
         status: "pending"
         estimated_hours: 1
     acceptance_criteria:
+      - "Alert tests written first"
       - "Critical alerts configured"
       - "Runbooks documented"
       - "Escalation working"
       - "Alert fatigue minimized"
-    testing_requirements: "Alert testing"
-    estimated_hours: 8
+    testing_requirements: "TDD for alerting, alert testing, escalation testing"
+    estimated_hours: 12
     labels: ["monitoring", "alerting", "operations"]
 
   - id: "HO-MON-004"
     title: "Performance Monitoring"
-    description: "APM and performance tracking"
+    description: "APM and performance tracking with TDD for performance metrics"
     type: "monitoring"
     priority: "medium"
     status: "pending"
@@ -946,38 +1410,59 @@ tasks:
     dependencies: ["HO-MON-001"]
     subtasks:
       - id: "HO-MON-004-1"
+        description: "Write tests for APM integration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-004-2"
         description: "Implement APM integration"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-004-2"
+      - id: "HO-MON-004-3"
+        description: "Write tests for distributed tracing"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-004-4"
         description: "Add distributed tracing"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-MON-004-3"
+      - id: "HO-MON-004-5"
+        description: "Write tests for performance baselines"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-004-6"
         description: "Create performance baselines"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-004-4"
+      - id: "HO-MON-004-7"
+        description: "Write tests for TEE resource monitoring"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-004-8"
         description: "Monitor TEE resource usage"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-MON-004-5"
+      - id: "HO-MON-004-9"
+        description: "Write tests for success rate tracking"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-MON-004-10"
         description: "Track transaction success rates"
         status: "pending"
         estimated_hours: 1
     acceptance_criteria:
+      - "Performance tests written first"
       - "APM tracking performance"
       - "Traces span services"
       - "Baselines established"
       - "TEE metrics available"
-    testing_requirements: "Performance validation"
-    estimated_hours: 10
+    testing_requirements: "TDD for performance monitoring, performance validation, tracing tests"
+    estimated_hours: 15
     labels: ["monitoring", "performance", "apm"]
 
   # Risk Mitigation Tasks
   - id: "HO-RISK-001"
     title: "Fallback Mechanisms"
-    description: "Implement backup and recovery mechanisms"
+    description: "Implement backup and recovery mechanisms with TDD for resilience"
     type: "security"
     priority: "high"
     status: "pending"
@@ -986,37 +1471,59 @@ tasks:
     dependencies: ["HO-ROFL-004", "HO-ETH-004"]
     subtasks:
       - id: "HO-RISK-001-1"
+        description: "Write tests for manual header submission endpoint"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-001-2"
         description: "Implement manual header submission endpoint"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-RISK-001-2"
+      - id: "HO-RISK-001-3"
+        description: "Write tests for backup RPC endpoint failover"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-001-4"
         description: "Create backup RPC endpoint list"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-RISK-001-3"
+      - id: "HO-RISK-001-5"
+        description: "Write tests for manual retry triggers"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-001-6"
         description: "Add manual retry triggers"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-RISK-001-4"
+      - id: "HO-RISK-001-7"
+        description: "Write tests for emergency shutdown procedure"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-001-8"
         description: "Implement emergency shutdown"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-RISK-001-5"
+      - id: "HO-RISK-001-9"
+        description: "Write tests for data export functionality"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-001-10"
         description: "Create data export for recovery"
         status: "pending"
         estimated_hours: 2
     acceptance_criteria:
+      - "Fallback tests written first"
       - "Manual overrides available"
       - "Backup systems functional"
       - "Clean shutdown possible"
       - "Data recoverable"
-    testing_requirements: "Fallback scenario tests"
-    estimated_hours: 12
+      - "95% test coverage for fallback mechanisms"
+    testing_requirements: "TDD for resilience, fallback scenario tests, recovery testing"
+    estimated_hours: 17
     labels: ["security", "reliability", "recovery"]
 
   - id: "HO-RISK-002"
     title: "Security Hardening"
-    description: "Security enhancements and hardening"
+    description: "Security enhancements and hardening with TDD for security features"
     type: "security"
     priority: "critical"
     status: "pending"
@@ -1025,39 +1532,61 @@ tasks:
     dependencies: ["HO-ROFL-002"]
     subtasks:
       - id: "HO-RISK-002-1"
+        description: "Write tests for input validation"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-002-2"
         description: "Implement input validation for all external data"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-RISK-002-2"
+      - id: "HO-RISK-002-3"
+        description: "Write tests for rate limiting behavior"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-002-4"
         description: "Add rate limiting for API calls"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-RISK-002-3"
+      - id: "HO-RISK-002-5"
+        description: "Write tests for audit logging"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-002-6"
         description: "Create comprehensive audit logging"
         status: "pending"
         estimated_hours: 3
-      - id: "HO-RISK-002-4"
+      - id: "HO-RISK-002-7"
+        description: "Write tests for access control"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-002-8"
         description: "Implement access control and authentication checks"
         status: "pending"
         estimated_hours: 2
-      - id: "HO-RISK-002-5"
+      - id: "HO-RISK-002-9"
+        description: "Write tests for vulnerability scanning integration"
+        status: "pending"
+        estimated_hours: 1
+      - id: "HO-RISK-002-10"
         description: "Add vulnerability scanning to CI/CD"
         status: "pending"
         estimated_hours: 2
     acceptance_criteria:
+      - "Security tests written first"
       - "All inputs validated"
       - "Rate limiting active"
       - "Audit trail complete"
       - "Access controls enforced"
       - "Vulnerabilities scanned"
-    testing_requirements: "Security testing, penetration testing"
-    estimated_hours: 13
+      - "100% test coverage for security features"
+    testing_requirements: "TDD for security, security testing, penetration testing, vulnerability testing"
+    estimated_hours: 18
     labels: ["security", "hardening", "compliance"]
 
 # Summary Statistics
 summary:
   total_tasks: 26  # Added HO-LOCAL-001
-  total_estimated_hours: 280  # Adjusted after ROFL simplification and local env addition
+  total_estimated_hours: 446  # Updated after adding TDD methodology to all tasks
   critical_tasks: 10
   high_priority_tasks: 12  # Added HO-LOCAL-001 as high priority
   by_type:
@@ -1074,6 +1603,9 @@ summary:
     M5: 10 # Production Ready
   
   notes:
+    - "All tasks now follow Test-Driven Development (TDD) methodology"
+    - "Tests must be written first and initially fail before implementation"
+    - "Target minimum 95% test coverage for all components"
     - "ROFL deployment handled externally - focus on client integration"
     - "Dual-mode support: ROFL runtime (production) and local Docker (development)"
     - "Local mode uses test mnemonic and Web3 direct calls to Sapphire"
